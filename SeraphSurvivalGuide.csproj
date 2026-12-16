@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GameDir Condition="'$(GameDir)' == ''">D:\MVL\Release\1.22.7</GameDir>
+    <DeployDir Condition="'$(DeployDir)' == ''">D:\MVL\Modpack\第一轮测试\Mods</DeployDir>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(GameDir)/Lib/0Harmony.dll" Private="false" />
+    <Reference Include="protobuf-net" HintPath="$(GameDir)/Lib/protobuf-net.dll" Private="false" />
+    <Reference Include="OpenTK.Graphics" HintPath="$(GameDir)/Lib/OpenTK.Graphics.dll" Private="false" />
+    <Reference Include="OpenTK.Mathematics" HintPath="$(GameDir)/Lib/OpenTK.Mathematics.dll" Private="false" />
+    <InternalsVisibleTo Include="Checks" />
+    <Compile Include="src/**/*.cs" />
+    <Reference Include="VintagestoryAPI" HintPath="$(GameDir)/VintagestoryAPI.dll" Private="false" />
+    <Reference Include="cairo-sharp" HintPath="$(GameDir)/Lib/cairo-sharp.dll" Private="false" />
+    <Reference Include="VSSurvivalMod" HintPath="$(GameDir)/Mods/VSSurvivalMod.dll" Private="false" />
+    <Reference Include="VSEssentials" HintPath="$(GameDir)/Mods/VSEssentials.dll" Private="false" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(GameDir)/Lib/Newtonsoft.Json.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="Package" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <Stage>$(IntermediateOutputPath)package</Stage>
+      <VersionFile>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/modinfo.json'))</VersionFile>
+      <ModVersion>$([System.Text.RegularExpressions.Regex]::Match('$(VersionFile)', '&quot;version&quot;\s*:\s*&quot;([\d.]+)&quot;').Groups[1].Value)</ModVersion>
+      <PackageInfo>$([System.IO.File]::ReadAllText('$(MSBuildProjectDirectory)/package/modinfo.json'))</PackageInfo>
+      <PackageVersion>$([System.Text.RegularExpressions.Regex]::Match('$(PackageInfo)', '&quot;version&quot;\s*:\s*&quot;([\d.]+)&quot;').Groups[1].Value)</PackageVersion>
+    </PropertyGroup>
+    <ItemGroup>
+      <Assets Include="assets/**/*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(Stage)" />
+    <MakeDir Directories="$(Stage);dist" />
+    <Copy SourceFiles="$(TargetPath);modinfo.json" DestinationFolder="$(Stage)" />
+    <Copy SourceFiles="@(Assets)" DestinationFolder="$(Stage)/assets/%(RecursiveDir)" />
+    <ZipDirectory SourceDirectory="$(Stage)" DestinationFile="dist/seraphguide-$(ModVersion).zip" Overwrite="true" />
+    <ZipDirectory SourceDirectory="package" DestinationFile="dist/seraphguidepackage-$(PackageVersion).zip" Overwrite="true" />
+    <MakeDir Directories="$(DeployDir)" />
+    <Copy SourceFiles="dist/seraphguidepackage-$(PackageVersion).zip" DestinationFolder="$(DeployDir)" />
+    <Copy SourceFiles="dist/seraphguide-$(ModVersion).zip" DestinationFolder="$(DeployDir)" />
+  </Target>
+</Project>
+

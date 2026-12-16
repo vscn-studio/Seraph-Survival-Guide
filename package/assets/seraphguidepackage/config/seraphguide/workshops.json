@@ -1,0 +1,2069 @@
+[
+  {
+    "Mod": "toolsmith",
+    "Chapter": "tools",
+    "Title": "seraphguidepackage:scene-knife",
+    "Pages": [
+      "craftinginfo-knapping",
+      "craftinginfo-toolsmithcraftingmethods",
+      "craftinginfo-toolsmithingbasics",
+      "craftinginfo-toolsmithtoolparts"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-knife-0",
+        "Base": "game:flint",
+        "Motion": "knap",
+        "Part": "game:flint",
+        "Result": "game:knifeblade-flint",
+        "Layout": "knife-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-knife-1",
+        "Base": "game:knifeblade-flint",
+        "Motion": "pair",
+        "Part": "game:stick",
+        "Layout": "knife-1"
+      },
+      {
+        "Text": "seraphguidepackage:scene-knife-2",
+        "Base": "game:knifeblade-flint",
+        "Motion": "assemble",
+        "Part": "game:stick",
+        "Result": "game:knife-generic-flint",
+        "Layout": "knife-2"
+      }
+    ]
+  },
+  {
+    "Mod": "toolsmith",
+    "Chapter": "tools",
+    "Title": "seraphguidepackage:scene-axe",
+    "Pages": [
+      "craftinginfo-knapping",
+      "craftinginfo-toolsmithcraftingmethods",
+      "craftinginfo-toolsmithingbasics",
+      "craftinginfo-toolsmithtoolparts"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-axe-0",
+        "Base": "game:flint",
+        "Motion": "knap",
+        "Part": "game:flint",
+        "Result": "game:axehead-flint",
+        "Layout": "axe-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-axe-1",
+        "Base": "game:axehead-flint",
+        "Motion": "pair",
+        "Part": "game:stick",
+        "Layout": "axe-1"
+      },
+      {
+        "Text": "seraphguidepackage:scene-axe-2",
+        "Base": "game:axehead-flint",
+        "Motion": "assemble",
+        "Part": "game:stick",
+        "Result": "game:axe-flint",
+        "Layout": "axe-2"
+      }
+    ]
+  },
+  {
+    "Mod": "rkncrafting",
+    "Chapter": "craft",
+    "Title": "seraphguidepackage:scene-basket",
+    "Pages": [
+      "craftingguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-basket-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "feed",
+        "Part": "game:cattailtops",
+        "Layout": "basket-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-basket-1",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "game:basket-normal-reed",
+        "Layout": "basket-1"
+      }
+    ]
+  },
+  {
+    "Mod": "rkncrafting",
+    "Chapter": "fire",
+    "Title": "seraphguidepackage:scene-starter",
+    "Pages": [
+      "craftingguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-starter-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "feed",
+        "Part": "game:drygrass",
+        "Layout": "starter-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-starter-1",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "game:firestarter",
+        "Layout": "starter-1"
+      }
+    ]
+  },
+  {
+    "Mod": "rkncrafting",
+    "Chapter": "fire",
+    "Title": "seraphguidepackage:scene-torch",
+    "Pages": [
+      "craftingguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-torch-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "feed",
+        "Part": "game:stick",
+        "Layout": "torch-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-torch-1",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "game:torch-basic-extinct-up",
+        "Layout": "torch-1"
+      }
+    ]
+  },
+  {
+    "Mod": "loggingmod",
+    "Chapter": "logging",
+    "Title": "seraphguidepackage:scene-logging",
+    "Pages": [
+      "introduction"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-logging-0",
+        "Base": "loggingmod:treetrunk-oak-sm-yes-*",
+        "Motion": "work",
+        "Part": "game:knife-generic-flint",
+        "Result": "loggingmod:treetrunk-oak-sm-no-*",
+        "Layout": "logging-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-logging-1",
+        "Base": "loggingmod:treetrunk-oak-sm-no-*",
+        "Motion": "work",
+        "Part": "game:axe-flint",
+        "Result": "game:log-placed-oak-ud",
+        "Layout": "logging-1",
+        "Props": [
+          "game:log-placed-oak-ud"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-logging-2",
+        "Base": "game:log-placed-oak-ud",
+        "Motion": "work",
+        "Part": "game:axe-flint",
+        "Result": "loggingmod:splittinglog-oak",
+        "Layout": "logging-2"
+      },
+      {
+        "Text": "seraphguidepackage:scene-logging-3",
+        "Base": "loggingmod:splittinglog-oak",
+        "Motion": "stack",
+        "Part": "game:log-placed-oak-ud",
+        "Layout": "logging-3"
+      },
+      {
+        "Text": "seraphguidepackage:scene-logging-4",
+        "Base": "loggingmod:splittinglog-oak",
+        "Motion": "split",
+        "Part": "game:axe-flint",
+        "Result": "game:firewood",
+        "Layout": "logging-4"
+      }
+    ]
+  },
+  {
+    "Mod": "game",
+    "Chapter": "fire",
+    "Title": "seraphguidepackage:scene-firepit",
+    "Pages": [
+      "craftinginfo-firepit"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-firepit-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "feed",
+        "Part": "game:drygrass",
+        "Result": "game:firepit-construct1",
+        "Layout": "firepit-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-firepit-1",
+        "Base": "game:firepit-construct1",
+        "Motion": "fuel",
+        "Part": "game:firewood",
+        "Result": "game:firepit-cold",
+        "Layout": "firepit-1"
+      },
+      {
+        "Text": "seraphguidepackage:scene-firepit-2",
+        "Base": "game:firepit-cold",
+        "Motion": "work",
+        "Part": "game:firestarter",
+        "Result": "game:firepit-lit",
+        "Layout": "firepit-2"
+      },
+      {
+        "Text": "seraphguidepackage:scene-firepit-3",
+        "Base": "game:firepit-lit",
+        "Motion": "work",
+        "Part": "game:torch-basic-extinct-up",
+        "Result": "game:torch-basic-lit-up",
+        "Layout": "firepit-3"
+      }
+    ]
+  },
+  {
+    "Mod": "vsslssmod",
+    "Chapter": "water",
+    "Title": "seraphguidepackage:scene-filter",
+    "Pages": [
+      "vsslssmod:filter"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-filter-0",
+        "Base": "game:woodbucket",
+        "Motion": "drain",
+        "Part": "vsslssmod:drainpot",
+        "Layout": "filter-0",
+        "Props": [
+          "vsslssmod:filterpot",
+          "vsslssmod:drainpot",
+          "game:woodbucket",
+          "game:gravel-granite",
+          "game:charcoal",
+          "game:cloth-plain",
+          "game:water-still-7"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-filter-1",
+        "Base": "vsslssmod:drainpot",
+        "Motion": "stack",
+        "Part": "vsslssmod:filterpot",
+        "Layout": "filter-1",
+        "Props": [
+          "vsslssmod:filterpot",
+          "vsslssmod:drainpot",
+          "game:woodbucket",
+          "game:gravel-granite",
+          "game:charcoal",
+          "game:cloth-plain",
+          "game:water-still-7"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-filter-2",
+        "Base": "vsslssmod:filterpot",
+        "Motion": "feed",
+        "Part": "game:gravel-granite",
+        "Layout": "filter-2",
+        "Props": [
+          "vsslssmod:filterpot",
+          "vsslssmod:drainpot",
+          "game:woodbucket",
+          "game:gravel-granite",
+          "game:charcoal",
+          "game:cloth-plain",
+          "game:water-still-7"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-filter-coal",
+        "Base": "vsslssmod:filterpot",
+        "Motion": "feed",
+        "Part": "game:charcoal",
+        "Layout": "filter-coal",
+        "Props": [
+          "vsslssmod:filterpot",
+          "vsslssmod:drainpot",
+          "game:woodbucket",
+          "game:gravel-granite",
+          "game:charcoal",
+          "game:cloth-plain",
+          "game:water-still-7"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-filter-3",
+        "Base": "vsslssmod:filterpot",
+        "Motion": "feed",
+        "Part": "game:cloth-plain",
+        "Layout": "filter-3",
+        "Props": [
+          "vsslssmod:filterpot",
+          "vsslssmod:drainpot",
+          "game:woodbucket",
+          "game:gravel-granite",
+          "game:charcoal",
+          "game:cloth-plain",
+          "game:water-still-7"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-filter-fill",
+        "Base": "vsslssmod:filterpot",
+        "Motion": "feed",
+        "Part": "game:woodbucket",
+        "Layout": "filter-fill",
+        "Props": [
+          "vsslssmod:filterpot",
+          "vsslssmod:drainpot",
+          "game:woodbucket",
+          "game:gravel-granite",
+          "game:charcoal",
+          "game:cloth-plain",
+          "game:water-still-7"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "vsslssmod",
+    "Chapter": "water",
+    "Title": "seraphguidepackage:scene-well",
+    "Pages": [
+      "vsslssmod:wells"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-well-0",
+        "Base": "vsslssmod:wellwall",
+        "Motion": "stack",
+        "Part": "vsslssmod:wellwall",
+        "Layout": "well-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-well-1",
+        "Base": "vsslssmod:wellwall",
+        "Motion": "stack",
+        "Part": "vsslssmod:wellhead",
+        "Layout": "well-1"
+      }
+    ]
+  },
+  {
+    "Mod": "vsslssmod",
+    "Chapter": "fire",
+    "Title": "seraphguidepackage:scene-chimney",
+    "Pages": [
+      "vsslssmod:smoke",
+      "realsmokeguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-chimney-0",
+        "Base": "game:firepit-cold",
+        "Motion": "stack",
+        "Part": "vsslssmod:chimney",
+        "Layout": "chimney-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-chimney-1",
+        "Base": "vsslssmod:chimney",
+        "Motion": "stack",
+        "Part": "vsslssmod:chimney",
+        "Layout": "chimney-1"
+      }
+    ]
+  },
+  {
+    "Mod": "candela",
+    "Chapter": "fire",
+    "Title": "seraphguidepackage:scene-candles",
+    "Pages": [
+      "craftinginfo-candela-dipping",
+      "gamemechanicinfo-candela-upkeep"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-candles-0",
+        "Base": "game:firepit-lit",
+        "Motion": "feed",
+        "Part": "game:fat",
+        "Layout": "candles-0",
+        "Props": [
+          "game:claypot-blue-fired",
+          "game:fat-rendered",
+          "candela:dippingrod-0",
+          "candela:dippingrod-1",
+          "candela:dippingrod-2",
+          "candela:dippingrod-3",
+          "candela:dippingrod-4",
+          "candela:dippingrod-5",
+          "candela:dippingrod-6"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-candles-1",
+        "Base": "game:stick",
+        "Motion": "join",
+        "Part": "game:flaxfibers",
+        "Result": "candela:dippingrod-0",
+        "Layout": "candles-1"
+      },
+      {
+        "Text": "seraphguidepackage:scene-candles-2",
+        "Base": "game:firepit-lit",
+        "Motion": "work",
+        "Part": "candela:dippingrod-0",
+        "Layout": "candles-2",
+        "Props": [
+          "game:claypot-blue-fired",
+          "game:fat-rendered",
+          "candela:dippingrod-0",
+          "candela:dippingrod-1",
+          "candela:dippingrod-2",
+          "candela:dippingrod-3",
+          "candela:dippingrod-4",
+          "candela:dippingrod-5",
+          "candela:dippingrod-6"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-candles-3",
+        "Base": "candela:dippingrod-6",
+        "Motion": "join",
+        "Part": "game:knife-generic-flint",
+        "Result": "candela:candle-tallow",
+        "Layout": "candles-3"
+      }
+    ]
+  },
+  {
+    "Mod": "soapandlyecontinued",
+    "Chapter": "clean",
+    "Title": "seraphguidepackage:scene-soap",
+    "Pages": [
+      "soapandlyecontinued:basics"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-soap-0",
+        "Base": "game:firepit-lit",
+        "Motion": "feed",
+        "Part": "game:log-placed-oak-ud",
+        "Result": "soapandlyecontinued:woodash*",
+        "Layout": "soap-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-soap-1",
+        "Base": "game:barrel",
+        "Motion": "feed",
+        "Part": "soapandlyecontinued:woodash*",
+        "Layout": "soap-1",
+        "Props": [
+          "game:woodbucket"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-soap-2",
+        "Base": "game:barrel",
+        "Motion": "feed",
+        "Part": "game:fat",
+        "Result": "soapandlyecontinued:soapbar-lye",
+        "Layout": "soap-2",
+        "Props": [
+          "game:woodbucket"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "spinningwheel",
+    "Chapter": "cloth",
+    "Title": "seraphguidepackage:scene-spindle",
+    "Pages": [
+      "spinningwheel:handbook-dropspindle-title"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-spindle-0",
+        "Base": "spinningwheel:hpdropspindle",
+        "Motion": "join",
+        "Part": "game:flaxfibers",
+        "Layout": "spindle-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-spindle-1",
+        "Base": "spinningwheel:hpdropspindle",
+        "Motion": "work",
+        "Part": "game:flaxfibers",
+        "Result": "game:flaxtwine",
+        "Layout": "spindle-1"
+      }
+    ]
+  },
+  {
+    "Mod": "spinningwheel",
+    "Chapter": "cloth",
+    "Title": "seraphguidepackage:scene-loom",
+    "Pages": [
+      "spinningwheel:spinning-wheel-guide",
+      "spinningwheel:fly-shuttle-loom-guide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-loom-0",
+        "Base": "spinningwheel:hpspinningwheel-oak-*",
+        "Motion": "feed",
+        "Part": "game:flaxfibers",
+        "Result": "game:flaxtwine",
+        "Layout": "loom-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-loom-1",
+        "Base": "spinningwheel:hpflyshuttleloom-oak-*",
+        "Motion": "feed",
+        "Part": "game:flaxtwine",
+        "Result": "game:cloth-plain",
+        "Layout": "loom-1"
+      }
+    ]
+  },
+  {
+    "Mod": "hideracks",
+    "Chapter": "animals",
+    "Title": "seraphguidepackage:scene-hide",
+    "Pages": [
+      "hideracks:hideworking"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-hide-0",
+        "Base": "hideracks:rack-small-*",
+        "Motion": "feed",
+        "Part": "game:hide-raw-small",
+        "Layout": "hide-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-hide-1",
+        "Base": "hideracks:rack-small-*",
+        "Motion": "work",
+        "Part": "game:salt",
+        "Layout": "hide-1",
+        "Result": "game:hide-salted-small",
+        "Props": [
+          "game:hide-raw-small"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "butchering",
+    "Chapter": "animals",
+    "Title": "seraphguidepackage:scene-table",
+    "Pages": [
+      "butcheringguide",
+      "butcheringinfo"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-table-0",
+        "Base": "butchering:butchertable-primitive-north",
+        "Layout": "table-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-table-1",
+        "Base": "game:woodbucket",
+        "Motion": "stack",
+        "Part": "butchering:butcherhook*",
+        "Layout": "table-1",
+        "Props": [
+          "game:planks-oak-ns"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "thetruearchimedesscrew",
+    "Chapter": "industry",
+    "Title": "seraphguidepackage:scene-screw",
+    "Pages": [
+      "archimedes_screw:guide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-screw-0",
+        "Base": "archimedes_screw:water-archimedesscrew-ported-north",
+        "Motion": "stack",
+        "Part": "archimedes_screw:water-archimedesscrew-straight",
+        "Layout": "screw-0",
+        "Props": [
+          "game:water-still-7",
+          "archimedes_screw:water-archimedesscrew-ported-north",
+          "archimedes_screw:water-archimedesscrew-straight"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-screw-1",
+        "Base": "archimedes_screw:water-archimedesscrew-straight",
+        "Motion": "stack",
+        "Part": "archimedes_screw:water-archimedesscrew-end-outlet-north",
+        "Layout": "screw-1",
+        "Props": [
+          "game:water-still-7",
+          "archimedes_screw:water-archimedesscrew-ported-north",
+          "archimedes_screw:water-archimedesscrew-straight"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "fieldsofsalt",
+    "Chapter": "storage",
+    "Title": "seraphguidepackage:scene-salt",
+    "Pages": [
+      "fieldsofsalt:evaporation"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-salt-0",
+        "Base": "game:rockpolished-granite",
+        "Motion": "line",
+        "Part": "game:rockpolished-granite",
+        "Layout": "salt-0",
+        "Props": [
+          "game:rockpolished-granite",
+          "game:polishedrockslab-granite-down-free",
+          "game:saltwater-still-7",
+          "game:salt",
+          "fieldsofsalt:connector-granite-we"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-salt-1",
+        "Base": "game:rockpolished-granite",
+        "Motion": "work",
+        "Part": "fieldsofsalt:pondtemplate",
+        "Layout": "salt-1",
+        "Props": [
+          "game:rockpolished-granite",
+          "game:polishedrockslab-granite-down-free",
+          "game:saltwater-still-7",
+          "game:salt",
+          "fieldsofsalt:connector-granite-we"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-salt-2",
+        "Base": "fieldsofsalt:source-east",
+        "Motion": "line",
+        "Part": "fieldsofsalt:channel-we",
+        "Layout": "salt-2",
+        "Props": [
+          "game:rockpolished-granite",
+          "game:polishedrockslab-granite-down-free",
+          "game:saltwater-still-7",
+          "game:salt",
+          "fieldsofsalt:connector-granite-we"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "chinesefarming",
+    "Chapter": "farm",
+    "Title": "seraphguidepackage:scene-plough",
+    "Pages": [
+      "gamemechanicinfo-chinesefarming"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-plough-0",
+        "Base": "chinesefarming:ploughpart-share",
+        "Motion": "join",
+        "Part": "chinesefarming:ploughpart-mouldboard",
+        "Result": "chinesefarming:ploughassembly-head",
+        "Layout": "plough-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-plough-1",
+        "Base": "chinesefarming:ploughassembly-drawframe",
+        "Motion": "join",
+        "Part": "chinesefarming:ploughassembly-handlegear",
+        "Result": "chinesefarming:quyuanli*",
+        "Layout": "plough-1"
+      },
+      {
+        "Text": "seraphguidepackage:scene-plough-2",
+        "Base": "chinesefarming:seeddrillpart-hopper",
+        "Motion": "join",
+        "Part": "chinesefarming:seeddrillpart-frame",
+        "Result": "chinesefarming:sanjiaolou*",
+        "Layout": "plough-2"
+      }
+    ]
+  },
+  {
+    "Mod": "stonequarryrepckfipil",
+    "Chapter": "mining",
+    "Title": "seraphguidepackage:scene-quarry",
+    "Pages": [
+      "stonequarry-quarryguide",
+      "stonequarry-masonguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-quarry-0",
+        "Base": "game:rock-granite",
+        "Motion": "work",
+        "Part": "stonequarry:plugandfeather-copper-0-horizontal-south",
+        "Layout": "quarry-0",
+        "Props": [
+          "game:rock-granite",
+          "stonequarry:plugandfeather-copper-0-horizontal-south",
+          "stonequarry:plugandfeather-copper-1-horizontal-south",
+          "stonequarry:plugandfeather-copper-2-horizontal-south",
+          "stonequarry:plugandfeather-copper-0-up-north",
+          "stonequarry:plugandfeather-copper-1-up-north",
+          "stonequarry:plugandfeather-copper-2-up-north"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-quarry-1",
+        "Base": "stonequarry:plugandfeather-copper-0-horizontal-south",
+        "Motion": "work",
+        "Part": "game:hammer-copper",
+        "Result": "stonequarry:stoneslab-small-north",
+        "Layout": "quarry-1",
+        "Props": [
+          "game:rock-granite",
+          "stonequarry:plugandfeather-copper-0-horizontal-south",
+          "stonequarry:plugandfeather-copper-1-horizontal-south",
+          "stonequarry:plugandfeather-copper-2-horizontal-south",
+          "stonequarry:plugandfeather-copper-0-up-north",
+          "stonequarry:plugandfeather-copper-1-up-north",
+          "stonequarry:plugandfeather-copper-2-up-north"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-quarry-2",
+        "Base": "stonequarry:stoneslab-small-north",
+        "Motion": "work",
+        "Part": "stonequarry:chisel-finishing-copper",
+        "Result": "game:rockpolished-granite",
+        "Layout": "quarry-2"
+      }
+    ]
+  },
+  {
+    "Mod": "stonequarryrepckfipil",
+    "Chapter": "mining",
+    "Title": "seraphguidepackage:scene-rubble",
+    "Pages": [
+      "stonequarry-rubblestorageguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-rubble-0",
+        "Base": "stonequarry:rubblestorage-north",
+        "Motion": "feed",
+        "Part": "game:stone-granite",
+        "Layout": "rubble-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-rubble-1",
+        "Base": "stonequarry:rubblestorage-north",
+        "Motion": "work",
+        "Part": "stonequarry:rubblehammer-copper",
+        "Result": "game:gravel-granite",
+        "Layout": "rubble-1",
+        "Props": [
+          "game:stone-granite"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "stonebakeoven",
+    "Chapter": "food",
+    "Title": "seraphguidepackage:scene-oven",
+    "Pages": [
+      "stone-bake-oven"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-oven-0",
+        "Base": "stonebakeoven:ovencontrollerplain-granite-cold-north",
+        "Motion": "line",
+        "Part": "stonebakeoven:ovengrillplain-granite-cold-north",
+        "Layout": "oven-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-oven-1",
+        "Base": "stonebakeoven:ovengrillplain-granite-cold-north",
+        "Motion": "front",
+        "Part": "stonebakeoven:ovenbakingtopplain-granite",
+        "Layout": "oven-1",
+        "Props": [
+          "stonebakeoven:ovencontrollerplain-granite-cold-north",
+          "game:firewood",
+          "game:torch-basic-lit-up"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "herbalinfusions",
+    "Chapter": "food",
+    "Title": "seraphguidepackage:scene-steep",
+    "Pages": [
+      "craftinginfo-herbalinfusions",
+      "craftinginfo-herbalinfusions-steeping",
+      "craftinginfo-herbalinfusions-serving"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-steep-0",
+        "Base": "herbalinfusions:infusionvessel",
+        "Motion": "feed",
+        "Part": "herbalinfusions:sprig*",
+        "Layout": "steep-0",
+        "Props": [
+          "game:woodbucket"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-steep-1",
+        "Base": "herbalinfusions:keg*",
+        "Motion": "feed",
+        "Part": "game:woodbucket",
+        "Layout": "steep-1",
+        "Props": [
+          "game:bowl-blue-fired"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "herbalinfusions",
+    "Chapter": "food",
+    "Title": "seraphguidepackage:scene-brew",
+    "Pages": [
+      "craftinginfo-herbalinfusions-brewing",
+      "craftinginfo-herbalinfusions-ageing"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-brew-0",
+        "Base": "herbalinfusions:mullingkettle*",
+        "Motion": "feed",
+        "Part": "game:flour-spelt",
+        "Layout": "brew-0",
+        "Props": [
+          "game:woodbucket"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-brew-1",
+        "Base": "herbalinfusions:fermentingvat*",
+        "Motion": "feed",
+        "Part": "herbalinfusions:sprig*",
+        "Layout": "brew-1",
+        "Props": [
+          "game:woodbucket"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-brew-2",
+        "Base": "game:barrel",
+        "Motion": "join",
+        "Part": "game:plank-oak",
+        "Result": "herbalinfusions:woodbarrel*",
+        "Layout": "brew-2"
+      }
+    ]
+  },
+  {
+    "Mod": "herbalinfusions",
+    "Chapter": "food",
+    "Title": "seraphguidepackage:scene-still",
+    "Pages": [
+      "craftinginfo-herbalinfusions-distilling"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-still-0",
+        "Base": "herbalinfusions:mullingkettle*",
+        "Motion": "stack",
+        "Part": "herbalinfusions:stillhead-east",
+        "Layout": "still-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-still-1",
+        "Base": "herbalinfusions:mullingkettle*",
+        "Motion": "line",
+        "Part": "herbalinfusions:wormtub*",
+        "Layout": "still-1",
+        "Props": [
+          "herbalinfusions:stillhead-east"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "primitivesurvival",
+    "Chapter": "food",
+    "Title": "seraphguidepackage:scene-fish",
+    "Pages": [
+      "ps-quickstart"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-fish-0",
+        "Base": "primitivesurvival:fishbasket-*",
+        "Layout": "fish-0",
+        "Props": [
+          "game:water-still-7"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-fish-1",
+        "Base": "primitivesurvival:fishbasketinwater-*",
+        "Motion": "feed",
+        "Part": "primitivesurvival:nightcrawler*",
+        "Layout": "fish-1",
+        "Props": [
+          "game:water-still-7"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "rusticcookery",
+    "Chapter": "storage",
+    "Title": "seraphguidepackage:scene-smoke",
+    "Pages": [],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-smoke-0",
+        "Base": "rusticcookery:smokerack-east",
+        "Motion": "feed",
+        "Part": "rusticcookery:meatslab-redmeat-raw",
+        "Layout": "smoke-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-smoke-1",
+        "Base": "rusticcookery:smokehook*",
+        "Motion": "feed",
+        "Part": "rusticcookery:meatslab-redmeat-raw",
+        "Layout": "smoke-1",
+        "Result": "rusticcookery:meatslab-redmeat-smoked"
+      }
+    ]
+  },
+  {
+    "Mod": "foodshelves",
+    "Chapter": "storage",
+    "Title": "seraphguidepackage:scene-bread",
+    "Pages": [
+      "foodshelvesguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-bread-0",
+        "Base": "foodshelves:breadshelf*",
+        "Layout": "bread-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-bread-1",
+        "Base": "foodshelves:breadshelf*",
+        "Motion": "feed",
+        "Part": "game:bread-spelt-perfect",
+        "Layout": "bread-1"
+      }
+    ]
+  },
+  {
+    "Mod": "vsroofing",
+    "Chapter": "build",
+    "Title": "seraphguidepackage:scene-roof",
+    "Pages": [
+      "vsroofing:craftinginfo-guide",
+      "vsroofing:craftinginfo-recipes"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-roof-0",
+        "Base": "game:stick",
+        "Motion": "join",
+        "Part": "game:flaxfibers",
+        "Layout": "roof-0",
+        "Props": [
+          "vsroofing:roof-bare-north"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-roof-1",
+        "Base": "vsroofing:roof-bare-north",
+        "Motion": "feed",
+        "Part": "game:drygrass",
+        "Layout": "roof-1",
+        "Result": "vsroofing:roof-filled-north"
+      }
+    ]
+  },
+  {
+    "Mod": "chiseltools",
+    "Chapter": "build",
+    "Title": "seraphguidepackage:scene-copy",
+    "Pages": [
+      "chiseltools:chiseltools-guide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-copy-0",
+        "Base": "game:rock-granite",
+        "Motion": "work",
+        "Part": "chiseltools:handplaner*",
+        "Layout": "copy-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-copy-1",
+        "Base": "game:rock-granite",
+        "Motion": "work",
+        "Part": "chiseltools:pantograph*",
+        "Layout": "copy-1"
+      }
+    ]
+  },
+  {
+    "Mod": "brickyard",
+    "Chapter": "clay",
+    "Title": "seraphguidepackage:scene-bricks",
+    "Pages": [],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-bricks-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "brickyard:claylayer-blue",
+        "Layout": "bricks-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-bricks-double",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "brickyard:claylayerdouble-blue",
+        "Layout": "bricks-double"
+      },
+      {
+        "Text": "seraphguidepackage:scene-bricks-1",
+        "Base": "brickyard:claylayerdouble-blue",
+        "Motion": "work",
+        "Part": "brickyard:brickmold",
+        "Result": "brickyard:wetclaybrick-blue",
+        "Layout": "bricks-1"
+      }
+    ]
+  },
+  {
+    "Mod": "game",
+    "Chapter": "clay",
+    "Title": "seraphguidepackage:scene-bowl",
+    "Pages": [
+      "craftinginfo-clayforming"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-bowl-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "feed",
+        "Part": "game:clay-blue",
+        "Layout": "bowl-0",
+        "Props": [
+          "game:clayworkitem-blue"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-bowl-1",
+        "Base": "game:clay-blue",
+        "Motion": "clay",
+        "Part": "game:clay-blue",
+        "Result": "game:bowl-blue-raw",
+        "Layout": "bowl-1"
+      }
+    ]
+  },
+  {
+    "Mod": "bricklayers",
+    "Chapter": "clay",
+    "Title": "seraphguidepackage:scene-glaze",
+    "Pages": [
+      "bricklayers:craftinginfo-glazedceramics",
+      "bricklayers:craftinginfo-coloredclay"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-glaze-0",
+        "Base": "game:clay-malachite",
+        "Motion": "clay",
+        "Part": "game:clay-malachite",
+        "Result": "bricklayers:coloredbowl-raw-malachite-none",
+        "Layout": "glaze-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-glaze-1",
+        "Base": "bricklayers:coloredbowl-burnt-malachite-none",
+        "Motion": "feed",
+        "Part": "bricklayers:glazing-clear-blue",
+        "Result": "bricklayers:glazedbowl-raw-clear-blue-plain",
+        "Layout": "glaze-1",
+        "Props": [
+          "game:barrel",
+          "bricklayers:glazedbowl-burnt-clear-blue-plain"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-glaze-fire",
+        "Layout": "reference",
+        "Base": "bricklayers:glazedbowl-raw-clear-blue-plain",
+        "Result": "bricklayers:glazedbowl-burnt-clear-blue-plain"
+      }
+    ]
+  },
+  {
+    "Mod": "bricklayers",
+    "Chapter": "clay",
+    "Title": "seraphguidepackage:scene-glass",
+    "Pages": [
+      "bricklayers:craftinginfo-coloredglass"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-glass-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "bricklayers:glassbatch-dark-blue",
+        "Layout": "glass-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-glass-1",
+        "Base": "game:bloomerybase-north",
+        "Layout": "glass-1",
+        "Props": [
+          "game:bloomerychimney",
+          "game:charcoal"
+        ],
+        "Part": "bricklayers:glassbatch-dark-blue",
+        "Result": "bricklayers:glasscolored-dark-blue",
+        "Motion": "feed"
+      }
+    ]
+  },
+  {
+    "Mod": "immersivemaps",
+    "Chapter": "map",
+    "Title": "seraphguidepackage:scene-map",
+    "Pages": [
+      "immersivemaps:gamemechanicinfo-maps"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-map-0",
+        "Base": "immersivemaps:map-papyrus",
+        "Layout": "map-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-map-1",
+        "Base": "immersivemaps:map-papyrus",
+        "Motion": "join",
+        "Part": "immersivemaps:charcoal-pencil",
+        "Layout": "map-1"
+      }
+    ]
+  },
+  {
+    "Mod": "envelopes",
+    "Chapter": "trade",
+    "Title": "seraphguidepackage:scene-mail",
+    "Pages": [
+      "envelopesguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-mail-0",
+        "Base": "game:paper-parchment",
+        "Motion": "work",
+        "Part": "game:inkandquill",
+        "Layout": "mail-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-mail-1",
+        "Base": "envelopes:envelope-empty",
+        "Motion": "join",
+        "Part": "game:paper-parchment",
+        "Layout": "mail-1",
+        "Props": [
+          "game:inkandquill"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "ziplines",
+    "Chapter": "haul",
+    "Title": "seraphguidepackage:scene-zip",
+    "Pages": [
+      "ziplines-guide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-zip-0",
+        "Base": "game:stone-granite",
+        "Motion": "work",
+        "Part": "game:stick",
+        "Result": "ziplines:stickanchor-granite",
+        "Layout": "zip-0",
+        "Props": [
+          "game:stone-granite"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-zip-1",
+        "Base": "ziplines:stickanchor-granite",
+        "Motion": "join",
+        "Part": "game:rope",
+        "Layout": "zip-1"
+      }
+    ]
+  },
+  {
+    "Mod": "mineshaftelevator",
+    "Chapter": "haul",
+    "Title": "seraphguidepackage:scene-lift",
+    "Pages": [
+      "elevatormod-elevatorguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-lift-0",
+        "Base": "elevatormod:mineelevator-pine",
+        "Layout": "lift-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-lift-1",
+        "Base": "elevatormod:shafttrack-north",
+        "Motion": "stack",
+        "Part": "elevatormod:shafttrack-north",
+        "Layout": "lift-1",
+        "Props": [
+          "elevatormod:mineelevator-pine",
+          "elevatormod:shafttrack-north",
+          "elevatormod:shafttrack-south"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-lift-2",
+        "Base": "elevatormod:elevatorcontrol-*",
+        "Layout": "lift-2",
+        "Props": [
+          "elevatormod:mineelevator-pine",
+          "elevatormod:shafttrack-north",
+          "elevatormod:shafttrack-south"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "shipwright",
+    "Chapter": "haul",
+    "Title": "seraphguidepackage:scene-ship",
+    "Pages": [
+      "Shipwright Construction"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-ship-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "shipwright:shipwrightroller-coracle",
+        "Layout": "ship-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-ship-1",
+        "Base": "shipwright:shipwrightroller-coracle",
+        "Layout": "ship-1",
+        "Props": [
+          "game:water-still-7"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "portcullis",
+    "Chapter": "village",
+    "Title": "seraphguidepackage:scene-gate",
+    "Pages": [
+      "portcullis-quickstart-guide-portcullis",
+      "portcullis-quickstart-guide-lever"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-gate-0",
+        "Base": "portcullis:portcullis*",
+        "Motion": "line",
+        "Part": "portcullis:lever*",
+        "Layout": "gate-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-gate-1",
+        "Base": "portcullis:drawbridge-3x3bridge-*",
+        "Motion": "line",
+        "Part": "portcullis:axlelever-north",
+        "Layout": "gate-1"
+      }
+    ]
+  },
+  {
+    "Mod": "portcullis",
+    "Chapter": "fire",
+    "Title": "seraphguidepackage:scene-brazier",
+    "Pages": [
+      "portcullis-quickstart-guide-brazier"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-brazier-0",
+        "Base": "portcullis:brazier-empty-iron-up",
+        "Motion": "feed",
+        "Part": "game:drygrass",
+        "Layout": "brazier-0",
+        "Result": "portcullis:brazier-construct1-iron-up"
+      },
+      {
+        "Text": "seraphguidepackage:scene-brazier-1",
+        "Base": "portcullis:brazier-construct1-iron-up",
+        "Motion": "feed",
+        "Part": "game:firewood",
+        "Layout": "brazier-1",
+        "Result": "portcullis:brazier-cold-iron-up",
+        "Props": [
+          "portcullis:brazier-construct1-iron-up",
+          "portcullis:brazier-construct2-iron-up",
+          "portcullis:brazier-construct3-iron-up",
+          "portcullis:brazier-construct4-iron-up",
+          "game:torch-basic-lit-up",
+          "portcullis:brazier-lit-iron-up"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "vintagecanvas",
+    "Chapter": "arts",
+    "Title": "seraphguidepackage:scene-canvas",
+    "Pages": [
+      "vintagecanvas:basics",
+      "vintagecanvas:large"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-canvas-0",
+        "Base": "vintagecanvas:easel-oak-none-north",
+        "Motion": "feed",
+        "Part": "vintagecanvas:canvas-square-none-oak-north",
+        "Layout": "canvas-0",
+        "Props": [
+          "vintagecanvas:easel-oak-square-north"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-canvas-1",
+        "Base": "vintagecanvas:canvas-square-none-oak-north",
+        "Motion": "work",
+        "Part": "game:charcoal",
+        "Layout": "canvas-1",
+        "Props": [
+          "vintagecanvas:easel-oak-square-north"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "vintagecanvas",
+    "Chapter": "arts",
+    "Title": "seraphguidepackage:scene-paint",
+    "Pages": [
+      "vintagecanvas:painting",
+      "vintagecanvas:frescos"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-paint-0",
+        "Base": "vintagecanvas:paintjar-blue-fired",
+        "Motion": "feed",
+        "Part": "vintagecanvas:pigment*",
+        "Layout": "paint-0",
+        "Props": [
+          "game:oilportion-flax"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-paint-1",
+        "Base": "game:rock-granite",
+        "Motion": "work",
+        "Part": "vintagecanvas:frescoplaster*",
+        "Layout": "paint-1"
+      },
+      {
+        "Text": "seraphguidepackage:scene-paint-2",
+        "Base": "vintagecanvas:paintjar-blue-fired",
+        "Motion": "work",
+        "Part": "vintagecanvas:brush-small",
+        "Layout": "paint-2",
+        "Props": [
+          "game:rock-granite",
+          "vintagecanvas:frescoplaster*"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "toolsmith",
+    "Chapter": "tools",
+    "Title": "seraphguidepackage:scene-reforge",
+    "Pages": [
+      "craftinginfo-toolsmithreforging"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-reforge-0",
+        "Base": "toolsmith:workbench-north",
+        "Motion": "feed",
+        "Part": "game:axehead-copper",
+        "Layout": "reforge-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-reforge-1",
+        "Base": "toolsmith:workbench-north",
+        "Motion": "work",
+        "Part": "game:hammer-copper",
+        "Result": "game:workitem-copper",
+        "Layout": "reforge-1",
+        "Props": [
+          "game:axehead-copper"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "chinesecompass",
+    "Chapter": "map",
+    "Title": "seraphguidepackage:scene-compass",
+    "Pages": [
+      "chinesecompass-guide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-compass-0",
+        "Base": "game:nugget-magnetite",
+        "Motion": "work",
+        "Part": "game:nugget-magnetite",
+        "Result": "chinesecompass:magnetic-needle",
+        "Layout": "compass-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-compass-1",
+        "Base": "chinesecompass:magnetic-needle",
+        "Motion": "join",
+        "Part": "game:metalplate-copper",
+        "Result": "chinesecompass:marinerscompass-birch-open",
+        "Layout": "compass-1"
+      },
+      {
+        "Text": "seraphguidepackage:scene-compass-2",
+        "Base": "chinesecompass:marinerscompass-birch-open",
+        "Motion": "join",
+        "Part": "chinesecompass:quartz-cover",
+        "Result": "chinesecompass:marinerscompass-birch-covered",
+        "Layout": "compass-2"
+      }
+    ]
+  },
+  {
+    "Mod": "wildfarmingfork",
+    "Chapter": "farm",
+    "Title": "seraphguidepackage:scene-fungi",
+    "Pages": [
+      "botanyguide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-fungi-0",
+        "Base": "wildfarmingfork:mushroomsubstrate",
+        "Motion": "feed",
+        "Part": "game:mushroom-fieldmushroom-harvested",
+        "Result": "wildfarmingfork:mushroomsubstrateincubated",
+        "Layout": "fungi-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-fungi-1",
+        "Base": "wildfarmingfork:mushroomsubstrate",
+        "Motion": "stack",
+        "Part": "game:log-placed-oak-ud",
+        "Layout": "fungi-1"
+      }
+    ]
+  },
+  {
+    "Mod": "invfarming",
+    "Chapter": "farm",
+    "Title": "seraphguidepackage:scene-fallow",
+    "Pages": [
+      "invfarming:farming-fallow"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-fallow-0",
+        "Base": "invfarming:soilfallow*",
+        "Layout": "fallow-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-fallow-1",
+        "Base": "invfarming:soilfallow*",
+        "Motion": "work",
+        "Part": "game:hoe-flint",
+        "Result": "game:farmland-dry-medium",
+        "Layout": "fallow-1"
+      }
+    ]
+  },
+  {
+    "Mod": "farmingrevamped",
+    "Chapter": "farm",
+    "Title": "seraphguidepackage:scene-seed",
+    "Pages": [
+      "farmingoverhaul:FarmGuide"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-seed-0",
+        "Base": "game:farmland-dry-medium",
+        "Motion": "feed",
+        "Part": "game:seeds-carrot",
+        "Result": "game:crop-carrot-1",
+        "Layout": "seed-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-seed-1",
+        "Base": "game:crop-carrot-8",
+        "Layout": "seed-1",
+        "Props": [
+          "game:farmland-dry-medium",
+          "game:crop-carrot-1",
+          "game:crop-carrot-2",
+          "game:crop-carrot-3",
+          "game:crop-carrot-4",
+          "game:crop-carrot-5",
+          "game:crop-carrot-6",
+          "game:crop-carrot-7",
+          "game:crop-carrot-8",
+          "game:seeds-carrot",
+          "game:vegetable-carrot"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "storage",
+    "Title": "seraphguidepackage:scene-roll",
+    "Pages": [
+      "craftinginfo-barrels"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-roll-0",
+        "Base": "game:barrel",
+        "Layout": "roll-0",
+        "Props": [
+          "game:plank-oak"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-roll-1",
+        "Base": "game:barrel",
+        "Motion": "line",
+        "Part": "cottageindustry:barrelrun-we",
+        "Layout": "roll-1",
+        "Props": [
+          "game:plank-oak"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "industry",
+    "Title": "seraphguidepackage:scene-mill",
+    "Pages": [
+      "craftinginfo-millstones"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-mill-0",
+        "Base": "cottageindustry:millstones-granite-north",
+        "Motion": "stack",
+        "Part": "cottageindustry:runnerstone-granite",
+        "Layout": "mill-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-mill-1",
+        "Base": "cottageindustry:millstones-granite-north",
+        "Motion": "feed",
+        "Part": "game:grain-flax",
+        "Layout": "mill-1",
+        "Props": [
+          "cottageindustry:runnerstone-granite",
+          "cottageindustry:milltun",
+          "cottageindustry:millhopper"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "industry",
+    "Title": "seraphguidepackage:scene-fruit",
+    "Pages": [
+      "craftinginfo-stonemill"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-fruit-0",
+        "Base": "cottageindustry:stonemill-granite",
+        "Motion": "stack",
+        "Part": "cottageindustry:millstone-granite",
+        "Layout": "fruit-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-fruit-1",
+        "Base": "cottageindustry:stonemill-granite",
+        "Motion": "feed",
+        "Part": "game:fruit-redapple",
+        "Layout": "fruit-1",
+        "Props": [
+          "cottageindustry:stonemill-granite",
+          "cottageindustry:millstone-granite"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "industry",
+    "Title": "seraphguidepackage:scene-sweep",
+    "Pages": [
+      "craftinginfo-animalpower"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-sweep-0",
+        "Base": "cottageindustry:stonemill-granite",
+        "Motion": "stack",
+        "Part": "cottageindustry:millsweep*",
+        "Layout": "sweep-0",
+        "Props": [
+          "cottageindustry:stonemill-granite",
+          "cottageindustry:millstone-granite"
+        ]
+      },
+      {
+        "Text": "seraphguidepackage:scene-sweep-1",
+        "Base": "cottageindustry:millsweep*",
+        "Layout": "sweep-1",
+        "Props": [
+          "cottageindustry:stonemill-granite",
+          "cottageindustry:millstone-granite"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "industry",
+    "Title": "seraphguidepackage:scene-press",
+    "Pages": [
+      "craftinginfo-leverpress"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-press-0",
+        "Base": "cottageindustry:leverpress-north",
+        "Motion": "stack",
+        "Part": "cottageindustry:pressbeam*",
+        "Layout": "press-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-press-1",
+        "Base": "cottageindustry:leverpress-north",
+        "Motion": "feed",
+        "Part": "cottageindustry:pressscrew*",
+        "Layout": "press-1",
+        "Props": [
+          "cottageindustry:pressbeam*",
+          "game:cloth-plain"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "farm",
+    "Title": "seraphguidepackage:scene-compost",
+    "Pages": [
+      "craftinginfo-compostbay"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-compost-0",
+        "Base": "cottageindustry:compostbay-north",
+        "Motion": "feed",
+        "Part": "game:drygrass",
+        "Layout": "compost-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-compost-1",
+        "Base": "cottageindustry:compostbay-north",
+        "Motion": "work",
+        "Part": "game:plank-oak",
+        "Layout": "compost-1",
+        "Props": [
+          "game:drygrass"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "storage",
+    "Title": "seraphguidepackage:scene-rack",
+    "Pages": [
+      "craftinginfo-dryingrack"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-rack-0",
+        "Base": "cottageindustry:dryingrack",
+        "Layout": "rack-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-rack-1",
+        "Base": "cottageindustry:dryingrack",
+        "Motion": "feed",
+        "Part": "game:redmeat-raw",
+        "Layout": "rack-1"
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "storage",
+    "Title": "seraphguidepackage:scene-grain",
+    "Pages": [
+      "craftinginfo-grainsilo"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-grain-0",
+        "Base": "cottageindustry:grainsilo-small-base-clean-north",
+        "Motion": "stack",
+        "Part": "cottageindustry:grainsilo-small-section-clean-north",
+        "Layout": "grain-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-grain-1",
+        "Base": "cottageindustry:grainsilo-small-base-clean-north",
+        "Motion": "feed",
+        "Part": "game:grain-flax",
+        "Layout": "grain-1",
+        "Props": [
+          "cottageindustry:grainsilo-small-section-clean-north",
+          "cottageindustry:grainsilo-small-crown-clean-north"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "industry",
+    "Title": "seraphguidepackage:scene-silo",
+    "Pages": [
+      "craftinginfo-fermentationsilo"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-silo-0",
+        "Base": "cottageindustry:fermentationsilo-base-north",
+        "Motion": "stack",
+        "Part": "cottageindustry:fermentationsilo-section-north",
+        "Layout": "silo-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-silo-1",
+        "Base": "cottageindustry:fermentationsilo-base-north",
+        "Motion": "feed",
+        "Part": "game:woodbucket",
+        "Layout": "silo-1",
+        "Props": [
+          "cottageindustry:fermentationsilo-section-north",
+          "game:planks-oak-ns"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "industry",
+    "Title": "seraphguidepackage:scene-bloom",
+    "Pages": [
+      "craftinginfo-highbloomery"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-bloom-0",
+        "Base": "cottageindustry:highbloomery-hearth-granite-north",
+        "Layout": "bloom-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-bloom-1",
+        "Base": "cottageindustry:highbloomery-hearth-granite-north",
+        "Motion": "stack",
+        "Part": "cottageindustry:highbloomery-section1-granite-north",
+        "Layout": "bloom-1",
+        "Props": [
+          "cottageindustry:highbloomery-throat1-granite-north"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "industry",
+    "Title": "seraphguidepackage:scene-vat",
+    "Pages": [
+      "craftinginfo-treadingvat"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-vat-0",
+        "Base": "cottageindustry:treadingtub*",
+        "Motion": "feed",
+        "Part": "game:fruit-blueberry",
+        "Layout": "vat-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-vat-1",
+        "Base": "cottageindustry:treadingtub*",
+        "Layout": "vat-1",
+        "Props": [
+          "game:fruit-blueberry"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "build",
+    "Title": "seraphguidepackage:scene-weather",
+    "Pages": [
+      "craftinginfo-weatheringrack"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-weather-0",
+        "Base": "cottageindustry:weatheringrack*",
+        "Motion": "feed",
+        "Part": "game:log-placed-oak-ud",
+        "Layout": "weather-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-weather-1",
+        "Base": "cottageindustry:weatheringrack*",
+        "Layout": "weather-1",
+        "Props": [
+          "game:log-placed-oak-ud"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cottageindustry",
+    "Chapter": "storage",
+    "Title": "seraphguidepackage:scene-stow",
+    "Pages": [
+      "craftinginfo-stowage"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-stow-0",
+        "Base": "cottageindustry:producecrate*",
+        "Motion": "feed",
+        "Part": "game:fruit-redapple",
+        "Layout": "stow-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-stow-1",
+        "Base": "cottageindustry:wickerbasket*",
+        "Motion": "feed",
+        "Part": "game:fruit-blueberry",
+        "Layout": "stow-1"
+      }
+    ]
+  },
+  {
+    "Mod": "vsslssmod",
+    "Chapter": "clean",
+    "Title": "seraphguidepackage:scene-soap2",
+    "Pages": [
+      "vsslssmod:soap"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-soap2-0",
+        "Base": "vsslssmod:ash",
+        "Layout": "reference"
+      },
+      {
+        "Text": "seraphguidepackage:scene-soap2-1",
+        "Base": "vsslssmod:lye",
+        "Motion": "join",
+        "Part": "game:fat",
+        "Result": "vsslssmod:soap",
+        "Layout": "soap2-1"
+      }
+    ]
+  },
+  {
+    "Mod": "vsslssmod",
+    "Chapter": "water",
+    "Title": "seraphguidepackage:scene-distill",
+    "Pages": [
+      "vsslssmod:distillation"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-distill-0",
+        "Base": "game:verticalboiler-north",
+        "Motion": "line",
+        "Part": "game:condenser-north",
+        "Layout": "distill-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-distill-1",
+        "Base": "game:condenser-north",
+        "Motion": "feed",
+        "Part": "game:woodbucket",
+        "Layout": "distill-1",
+        "Props": [
+          "game:verticalboiler-north"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "smithingplusplus",
+    "Chapter": "mining",
+    "Title": "seraphguidepackage:scene-smith",
+    "Pages": [
+      "smithingplus:handbookguide",
+      "craftinginfo-smithing"
+    ],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-smith-0",
+        "Base": "game:anvil-copper",
+        "Motion": "feed",
+        "Part": "game:ingot-copper",
+        "Layout": "smith-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-smith-1",
+        "Base": "game:ingot-copper",
+        "Motion": "forge",
+        "Part": "game:hammer-copper",
+        "Result": "game:metalplate-copper",
+        "Layout": "smith-1"
+      }
+    ]
+  },
+  {
+    "Mod": "scaffolding",
+    "Chapter": "build",
+    "Title": "seraphguidepackage:scene-scaffold",
+    "Pages": [],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-scaffold-0",
+        "Base": "scaffolding:scaffolding-wood-top-none-ns",
+        "Layout": "scaffold-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-scaffold-1",
+        "Base": "scaffolding:scaffolding-wood-top-none-ns",
+        "Motion": "stack",
+        "Part": "scaffolding:scaffolding-wood-top-none-ns",
+        "Layout": "scaffold-1",
+        "Props": [
+          "scaffolding:scaffolding-wood-none-none-ns"
+        ]
+      }
+    ]
+  },
+  {
+    "Mod": "cartwrightscaravan",
+    "Chapter": "haul",
+    "Title": "seraphguidepackage:scene-cart",
+    "Pages": [],
+    "Steps": [
+      {
+        "Text": "seraphguidepackage:scene-cart-0",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "cartwrightscaravan:cartconstruction-frame-basiccart-oak",
+        "Layout": "cart-0"
+      },
+      {
+        "Text": "seraphguidepackage:scene-cart-1",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "cartwrightscaravan:cartconstruction-unfinished-basiccart-oak",
+        "Layout": "cart-1"
+      },
+      {
+        "Text": "seraphguidepackage:scene-cart-2",
+        "Base": "game:soil-medium-none",
+        "Motion": "grid",
+        "Result": "cartwrightscaravan:cart-cart-basiccart-classic-oak",
+        "Layout": "cart-2"
+      }
+    ]
+  }
+]

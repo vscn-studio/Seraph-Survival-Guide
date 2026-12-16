@@ -1,0 +1,16 @@
+{
+  "type": "content",
+  "modid": "seraphguidepackage",
+  "name": "Seraph Survival Guide Package",
+  "authors": [
+    "HansJack"
+  ],
+  "version": "1.0.0",
+  "description": "Handbook chapters and hands-on 3D workshops for the Seraph modpack.",
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": true,
+  "dependencies": {
+    "seraphguide": "1.0.0"
+  }
+}

@@ -1,0 +1,45 @@
+[
+  {
+    "Id": "quickstart",
+    "Mods": [],
+    "Pages": [],
+    "Recipes": []
+  },
+  {
+    "Id": "controls",
+    "Mods": [],
+    "Pages": [],
+    "Recipes": []
+  },
+  {
+    "Id": "tools",
+    "Mods": [],
+    "Pages": [
+      "craftinginfo-knapping"
+    ],
+    "Recipes": []
+  },
+  {
+    "Id": "craft",
+    "Mods": [],
+    "Pages": [],
+    "Recipes": [
+      "game:basket-normal-reed"
+    ]
+  },
+  {
+    "Id": "fire",
+    "Mods": [],
+    "Pages": [],
+    "Recipes": [
+      "game:firestarter",
+      "game:torch-basic-extinct-up"
+    ]
+  },
+  {
+    "Id": "help",
+    "Mods": [],
+    "Pages": [],
+    "Recipes": []
+  }
+]

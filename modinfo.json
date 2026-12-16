@@ -1,0 +1,17 @@
+{
+  "type": "code",
+  "modid": "seraphguide",
+  "name": "Seraph Survival Guide",
+  "authors": [
+    "HansJack"
+  ],
+  "version": "1.0.0",
+  "description": "First steps, server-side beginner protection and in-game 3D handbook lessons.",
+  "side": "Universal",
+  "requiredOnClient": true,
+  "requiredOnServer": true,
+  "dependencies": {
+    "game": "1.22.7",
+    "survival": "1.22.7"
+  }
+}

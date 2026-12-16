@@ -1,0 +1,521 @@
+[
+  {
+    "Id": "quickstart",
+    "Mods": [
+      "seraphguidepackage"
+    ],
+    "Pages": [],
+    "Recipes": []
+  },
+  {
+    "Id": "controls",
+    "Mods": [
+      "betterhandbook",
+      "betterentityinteraction",
+      "precisepickedup",
+      "extrainfo",
+      "pinyinsearch",
+      "betterchinese",
+      "chineselinebreak",
+      "fontsettings",
+      "vscnlangpack",
+      "vscnlangpackupdater",
+      "unbindhotkeys",
+      "hudclockpatch"
+    ],
+    "Pages": [
+      "vsslssmod:interface"
+    ],
+    "Recipes": []
+  },
+  {
+    "Id": "tools",
+    "Mods": [
+      "toolsmith",
+      "toolsmithweapons"
+    ],
+    "Pages": [
+      "craftinginfo-knapping",
+      "craftinginfo-toolsmithcraftingmethods",
+      "craftinginfo-toolsmithtoolparts",
+      "craftinginfo-toolsmithdurabilityandwear",
+      "craftinginfo-toolsmithreforging",
+      "craftinginfo-toolsmithmiscaddons",
+      "craftinginfo-toolsmithtooltypes"
+    ],
+    "Recipes": []
+  },
+  {
+    "Id": "craft",
+    "Mods": [
+      "rkncrafting",
+      "grasstoropes",
+      "duncansgrass"
+    ],
+    "Pages": [
+      "craftingguide"
+    ],
+    "Recipes": [
+      "game:basket-normal-reed",
+      "grasstoropes:grassbundle"
+    ]
+  },
+  {
+    "Id": "water",
+    "Mods": [
+      "vsslssmod",
+      "realisticwater",
+      "tankardsandgoblets"
+    ],
+    "Pages": [
+      "vsslssmod:water",
+      "vsslssmod:filter",
+      "vsslssmod:wells",
+      "vsslssmod:distillation"
+    ],
+    "Recipes": [
+      "vsslssmod:filterpot",
+      "vsslssmod:drainpot",
+      "vsslssmod:wellhead"
+    ]
+  },
+  {
+    "Id": "logging",
+    "Mods": [
+      "loggingmod"
+    ],
+    "Pages": [
+      "introduction"
+    ],
+    "Recipes": []
+  },
+  {
+    "Id": "fire",
+    "Mods": [
+      "realsmoke",
+      "realsmokeqppatch",
+      "candela",
+      "torchesheat",
+      "clickuptorches",
+      "oillampsanywhere",
+      "pyrogenesiscontinued",
+      "smokescent",
+      "rkncrafting",
+      "vsslssmod",
+      "portcullis"
+    ],
+    "Pages": [
+      "realsmokeguide",
+      "craftinginfo-candela-dipping",
+      "gamemechanicinfo-candela-upkeep",
+      "vsslssmod:smoke"
+    ],
+    "Recipes": [
+      "game:firestarter",
+      "game:torch-basic-extinct-up",
+      "vsslssmod:chimney"
+    ]
+  },
+  {
+    "Id": "climate",
+    "Mods": [
+      "betterandimprovedweather2",
+      "dynamicseasonaltemperature",
+      "condensation",
+      "comfybeds",
+      "seasonalflowers"
+    ],
+    "Pages": [
+      "vsslssmod:thermal",
+      "vsslssmod:sleep",
+      "vsslssmod:stamina",
+      "vsslssmod:environment",
+      "vsslssmod:functions",
+      "gamemechanicinfo-weather"
+    ],
+    "Recipes": [
+      "game:bed-wood-head-north"
+    ]
+  },
+  {
+    "Id": "care",
+    "Mods": [
+      "downed",
+      "dead",
+      "progressivebleeding"
+    ],
+    "Pages": [
+      "vsslssmod:firstaid",
+      "vsslssmod:blood",
+      "vsslssmod:disease",
+      "vsslssmod:vitals",
+      "vsslssmod:troubleshooting"
+    ],
+    "Recipes": [
+      "game:bandage-clean",
+      "game:poultice-reed-horsetail"
+    ]
+  },
+  {
+    "Id": "clean",
+    "Mods": [
+      "soapandlyecontinued"
+    ],
+    "Pages": [
+      "vsslssmod:washing",
+      "vsslssmod:sanitation",
+      "vsslssmod:soap",
+      "soapandlyecontinued:basics"
+    ],
+    "Recipes": [
+      "vsslssmod:bathtub",
+      "vsslssmod:latrine"
+    ]
+  },
+  {
+    "Id": "food",
+    "Mods": [
+      "foragersgamble",
+      "primitivesurvival",
+      "stickroast",
+      "rusticcookery",
+      "stonebakeoven",
+      "slowtox",
+      "herbalinfusions"
+    ],
+    "Pages": [
+      "vsslssmod:food",
+      "vsslssmod:nutrition-recovery",
+      "ps-quickstart",
+      "stone-bake-oven",
+      "craftinginfo-mealcooking",
+      "gamemechanicinfo-fishing",
+      "craftinginfo-herbalinfusions"
+    ],
+    "Recipes": [
+      "primitivesurvival:cordage",
+      "primitivesurvival:fishinghook-bone"
+    ]
+  },
+  {
+    "Id": "storage",
+    "Mods": [
+      "foodshelves",
+      "purposefulstorage",
+      "storagetweaks",
+      "offlinenospoil",
+      "longtermfood",
+      "ovensmoking",
+      "fieldsofsalt",
+      "rusticcookery",
+      "cottageindustry"
+    ],
+    "Pages": [
+      "foodshelvesguide",
+      "fieldsofsalt:evaporation",
+      "craftinginfo-dryingrack",
+      "craftinginfo-stowage",
+      "craftinginfo-grainsilo",
+      "gamemechanicinfo-foodpreservation",
+      "craftinginfo-cheese"
+    ],
+    "Recipes": [
+      "rusticcookery:smokerack-east",
+      "fieldsofsalt:pondtemplate",
+      "cottageindustry:dryingrack"
+    ]
+  },
+  {
+    "Id": "farm",
+    "Mods": [
+      "chinesefarming",
+      "farmingrevamped",
+      "invfarming",
+      "wildfarmingfork",
+      "naturalfertilizer",
+      "ashes"
+    ],
+    "Pages": [
+      "gamemechanicinfo-chinesefarming",
+      "farmingoverhaul:FarmGuide",
+      "invfarming:farming-fallow",
+      "botanyguide",
+      "craftinginfo-compostbay",
+      "gamemechanicinfo-farming",
+      "gamemechanicinfo-fruittrees",
+      "gamemechanicinfo-greenhouse"
+    ],
+    "Recipes": [
+      "cottageindustry:compostbay-north"
+    ]
+  },
+  {
+    "Id": "animals",
+    "Mods": [
+      "catchlivestock",
+      "flocks",
+      "genelib",
+      "butchering",
+      "butcheringseraphlevelingcompatibility",
+      "hideracks",
+      "bloodtrail"
+    ],
+    "Pages": [
+      "flocks-birds",
+      "butcheringguide",
+      "butcheringinfo",
+      "hideracks:hideworking",
+      "gamemechanicinfo-animalhusbandry"
+    ],
+    "Recipes": [
+      "hideracks:rack-small-ns",
+      "butchering:butchertable-primitive-north"
+    ]
+  },
+  {
+    "Id": "cloth",
+    "Mods": [
+      "spinningwheel"
+    ],
+    "Pages": [
+      "spinningwheel:handbook-dropspindle-title",
+      "spinningwheel:spinning-wheel-guide",
+      "spinningwheel:fly-shuttle-loom-guide",
+      "spinningwheel:pattern-weaving-guide",
+      "craftinginfo-dyemaking"
+    ],
+    "Recipes": [
+      "spinningwheel:hpdropspindle"
+    ]
+  },
+  {
+    "Id": "mining",
+    "Mods": [
+      "visibleoresandminerals",
+      "stonepickaxe",
+      "stonequarryrepckfipil",
+      "em",
+      "smithingplusplus",
+      "betternails",
+      "seraphleveling",
+      "classesremoved"
+    ],
+    "Pages": [
+      "stonequarry-quarryguide",
+      "stonequarry-masonguide",
+      "stonequarry-rubblestorageguide",
+      "smithingplus:handbookguide",
+      "sl-guide",
+      "craftinginfo-smelting",
+      "craftinginfo-smithing",
+      "gamemechanicinfo-panning",
+      "gamemechanicinfo-prospecting",
+      "gamemechanicinfo-stonelayers",
+      "gamemechanicinfo-steelmaking",
+      "craftinginfo-charcoalburning",
+      "craftinginfo-quenching"
+    ],
+    "Recipes": [
+      "stonequarry:rubblestorage-north"
+    ]
+  },
+  {
+    "Id": "build",
+    "Mods": [
+      "vscngroundworks",
+      "desirepaths",
+      "fastpackeddirtpaths",
+      "easybuilding",
+      "scaffolding",
+      "vsroofing",
+      "chiseltools",
+      "cbr",
+      "chiseledwallmounting",
+      "freeplace",
+      "kevinsfurniture",
+      "survivalcomplements"
+    ],
+    "Pages": [
+      "vsroofing:craftinginfo-guide",
+      "vsroofing:craftinginfo-recipes",
+      "chiseltools:chiseltools-guide",
+      "gamemechanicinfo-groundstorage"
+    ],
+    "Recipes": [
+      "scaffolding:scaffolding-wood-top-none-ns"
+    ]
+  },
+  {
+    "Id": "clay",
+    "Mods": [
+      "bricklayers",
+      "brickyard",
+      "glazedpots"
+    ],
+    "Pages": [
+      "craftinginfo-clayforming",
+      "bricklayers:craftinginfo-glazedceramics",
+      "bricklayers:craftinginfo-coloredclay",
+      "bricklayers:craftinginfo-coloredglass",
+      "gamemechanicinfo-beehivekiln"
+    ],
+    "Recipes": [
+      "glazedpots:glaze-base"
+    ]
+  },
+  {
+    "Id": "industry",
+    "Mods": [
+      "thetruearchimedesscrew",
+      "realisticrapids",
+      "tandemwaterwheelfix",
+      "cottageindustry"
+    ],
+    "Pages": [
+      "archimedes_screw:guide",
+      "craftinginfo-animalpower",
+      "craftinginfo-barrels",
+      "craftinginfo-leverpress",
+      "craftinginfo-millstones",
+      "craftinginfo-stonemill",
+      "craftinginfo-treadingvat",
+      "craftinginfo-fermentationsilo",
+      "craftinginfo-weatheringrack",
+      "craftinginfo-highbloomery",
+      "gamemechanicinfo-mechanicalpower",
+      "craftinginfo-cokeoven"
+    ],
+    "Recipes": [
+      "cottageindustry:largewaterwheel-clean-north",
+      "archimedes_screw:water-archimedesscrew-straight",
+      "cottageindustry:leverpress-north"
+    ]
+  },
+  {
+    "Id": "map",
+    "Mods": [
+      "algernonsterrainsampler",
+      "watersheds",
+      "terraprety",
+      "immersivemaps",
+      "chinesecompass",
+      "spyglassfork",
+      "creaturefootsteps",
+      "footprints",
+      "opttageia",
+      "crawlanddive"
+    ],
+    "Pages": [
+      "immersivemaps:gamemechanicinfo-maps",
+      "chinesecompass-guide",
+      "gamemechanicinfo-temporalstability"
+    ],
+    "Recipes": [
+      "immersivemaps:map-papyrus",
+      "immersivemaps:charcoal-pencil",
+      "chinesecompass:marinerscompass-birch-covered"
+    ]
+  },
+  {
+    "Id": "haul",
+    "Mods": [
+      "carryon",
+      "carryonlib",
+      "cartcarryonpatch",
+      "cartwrightscaravan",
+      "equusferus",
+      "jaunt",
+      "mountlogoutguard",
+      "shipwright",
+      "walkableentities",
+      "ziplines",
+      "mineshaftelevator"
+    ],
+    "Pages": [
+      "Shipwright Construction",
+      "ziplines-guide",
+      "elevatormod-elevatorguide",
+      "gamemechanicinfo-mountableanimals",
+      "gamemechanicinfo-shipbuilding"
+    ],
+    "Recipes": [
+      "cartwrightscaravan:cartschematics-carts"
+    ]
+  },
+  {
+    "Id": "village",
+    "Mods": [
+      "vsscsmod",
+      "vsscpmod",
+      "simplevoicechat",
+      "vsmechanicallocks",
+      "portcullis",
+      "vsrestraints",
+      "tranqarrows"
+    ],
+    "Pages": [
+      "portcullis-quickstart-guide-portcullis",
+      "portcullis-quickstart-guide-lever",
+      "portcullis-quickstart-guide-brazier"
+    ],
+    "Recipes": [
+      "portcullis:axlelever-north"
+    ]
+  },
+  {
+    "Id": "trade",
+    "Mods": [
+      "vinconomy",
+      "commercially",
+      "coinage",
+      "billposting",
+      "envelopes"
+    ],
+    "Pages": [
+      "gamemechanicinfo-coinage",
+      "envelopesguide"
+    ],
+    "Recipes": [
+      "coinage:coinbag",
+      "envelopes:envelope-empty"
+    ]
+  },
+  {
+    "Id": "arts",
+    "Mods": [
+      "vintagecanvas",
+      "vsinstrumentsredux",
+      "vsinstrumentsreduxexpansionc",
+      "vsdirector",
+      "vsimgui"
+    ],
+    "Pages": [
+      "vintagecanvas:basics",
+      "vintagecanvas:painting",
+      "vintagecanvas:frescos",
+      "vintagecanvas:large",
+      "vintagecanvas:settings"
+    ],
+    "Recipes": [
+      "vintagecanvas:canvas-square-none-oak-north",
+      "vintagecanvas:brush-small",
+      "vsinstrumentsredux:instrument-flute"
+    ]
+  },
+  {
+    "Id": "help",
+    "Mods": [
+      "gui",
+      "jsonpatcheslib",
+      "komet",
+      "launchergoauth",
+      "serverbridge",
+      "vsslssmoddebug"
+    ],
+    "Pages": [
+      "vsslssmod:start",
+      "vsslssmod:troubleshooting"
+    ],
+    "Recipes": []
+  }
+]

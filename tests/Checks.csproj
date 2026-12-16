@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GameDir Condition="'$(GameDir)' == ''">D:\MVL\Release\1.22.7</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../SeraphSurvivalGuide.csproj" />
+    <Reference Include="VintagestoryAPI" HintPath="$(GameDir)/VintagestoryAPI.dll" />
+    <Reference Include="VintagestoryLib" HintPath="$(GameDir)/VintagestoryLib.dll" />
+    <Reference Include="VSSurvivalMod" HintPath="$(GameDir)/Mods/VSSurvivalMod.dll" />
+    <Reference Include="VSEssentials" HintPath="$(GameDir)/Mods/VSEssentials.dll" />
+    <Reference Include="Newtonsoft.Json" HintPath="$(GameDir)/Lib/Newtonsoft.Json.dll" />
+    <Reference Include="protobuf-net" HintPath="$(GameDir)/Lib/protobuf-net.dll" />
+    <Reference Include="cairo-sharp" HintPath="$(GameDir)/Lib/cairo-sharp.dll" />
+    <Reference Include="$(GameDir)/Lib/SkiaSharp.dll" />
+    <Reference Include="$(GameDir)/Lib/0Harmony.dll" />
+    <Reference Include="$(GameDir)/Lib/OpenTK.*.dll" />
+  </ItemGroup>
+</Project>
