@@ -5,8 +5,8 @@
   "authors": [
     "HansJack"
   ],
-  "version": "1.0.0",
-  "description": "First steps, server-side beginner protection and in-game 3D handbook lessons.",
+  "version": "1.0.1",
+  "description": "First steps, server-side beginner protection and hands-on handbook tutorials.",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,

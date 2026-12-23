@@ -34,7 +34,6 @@ internal sealed class GuideBook(GuideClient client)
     {
         var chapters = client.Api.Assets.Get(client.Domain + ":config/chapters.json").ToObject<Chapter[]>()
             .Where(chapter => IsRelevant(chapter, client.HasMod)).ToArray();
-        client.Visuals.Load(chapters);
         var byCode = pages.OfType<GuiHandbookTextPage>().GroupBy(p => p.PageCode)
             .ToDictionary(g => g.Key, g => g.First().Title);
         foreach (var chapter in chapters)

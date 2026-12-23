@@ -1,13 +1,13 @@
 # Seraph Survival Guide
 
-A beginner guide and hands-on handbook visualization mod for Vintage Story 1.22.7 by HansJack. The project consists of a framework mod and a content mod. Both are universal client-and-server mods at version `1.0.0`.
+A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by HansJack. The project consists of a framework mod and a content mod. Both are universal client-and-server mods at version `1.0.0`.
 
 ## Installation
 
 | Archive | Mod ID | Purpose |
 | --- | --- | --- |
-| `seraphguide-1.0.0.zip` | `seraphguide` | Tutorial integration, server-side beginner protection, handbook entry points, and the visualization framework. |
-| `seraphguidepackage-1.0.0.zip` | `seraphguidepackage` | Modpack tutorial chapters and practical demonstrations. Requires `seraphguide` 1.0.0. |
+| `seraphguide-1.0.1.zip` | `seraphguide` | Tutorial integration, server-side beginner protection, and handbook tutorial entry points. |
+| `seraphguidepackage-1.0.1.zip` | `seraphguidepackage` | Modpack chapters and monitored hands-on tutorials. Requires `seraphguide` 1.0.1. |
 
 The framework can be installed by itself and uses the vanilla first-steps tutorial. Install both archives on the client and server to use this project's modpack lessons. Replace older archives and restart the game or server after updating. When migrating from the legacy `vsssgmod` archive, remove it to prevent duplicate loading.
 
@@ -19,9 +19,7 @@ With the content package installed, the single first-steps tutorial in the vanil
 
 Key prompts use the player's current control bindings. Some steps update after the game confirms the relevant action, such as drinking or opening the civilization menu. Crafting steps check inventory items or the block the player is looking at. Follow the in-game step text, since other mods and server settings can change interaction details.
 
-Supported practical handbook chapters, mod pages, and related item pages show a “Visual” entry at the top. The tutorial index can also open any loaded demonstration. The window supports topic selection, orbit and zoom, playback controls, seeking, and step-by-step review. Demonstrations run only in the interface and do not change the world or inventory or activate beginner protection.
-
-Scenes use registered game item, block, and player models where available, and read applicable recipe data. Some operations use hand-authored 3D scenes. Scale, placement, and playback duration may be adjusted for readability, so these scenes illustrate the operation order and item states. Use the step text and in-game interface for exact quantities, placement, and timing. An unavailable recipe or model may result in a materials-only view or a missing-content notice.
+Practical handbook chapters, mod pages, and related item pages show a “Start tutorial” button. Matching tasks appear in the handbook Tutorials tab and track progress in the upper-right HUD. Goals check inventory items, held items, placed blocks, the targeted block, or a specific key. Progress is saved for the current world and player. Tutorial titles use searchable action names.
 
 ## Beginner protection
 
@@ -39,7 +37,7 @@ The server tracks eligibility by connection identity and first-use records. Tuto
 
 ## Maintaining lesson content
 
-Modpack content is under `package/assets/seraphguidepackage/`. Chapters, demonstrations, and translations are JSON and can be updated independently of the framework source.
+Modpack content is under `package/assets/seraphguidepackage/`. Chapters, tutorial goals, and translations are JSON and can be updated independently of the framework source. Only goals with a detectable in-game completion condition should be added.
 
 See the [lesson content guide](CONTENT-GUIDE.md) for fields, motion types, recipe resolution, and validation. Keep `lang/zh-cn.json` and `lang/en.json` in sync, and recheck steps after game or modpack updates.
 

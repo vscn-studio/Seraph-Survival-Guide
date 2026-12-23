@@ -13,6 +13,7 @@ static void Check(bool success, string message)
     if (!success) throw new Exception(message);
 }
 
+var gameDir = Environment.GetEnvironmentVariable("SERAPH_GAME_DIR") ?? @"D:\MVL\Release\1.22.7";
 var files = new Dictionary<string, JsonObject>();
 var player = (TestClient)RuntimeHelpers.GetUninitializedObject(typeof(TestClient));
 var items = new Dictionary<int, Item>();
@@ -263,8 +264,6 @@ Check(workshops.Length > 0 && workshops.Select(w => w.Title).Distinct().Count() 
 foreach (var w in workshops)
 {
     Check(chapters.Any(c => c.Id == w.Chapter), w.Title);
-    foreach (var page in w.Pages.Append("seraph-" + w.Chapter))
-        Check(VisualLibrary.Match(workshops, page, null).Contains(w), page);
     foreach (var lang in languages)
         foreach (var key in w.Steps.Select(st => st.Text).Append(w.Title))
             Check(lang[key.Split(':')[1]].Exists, key);
@@ -273,10 +272,32 @@ foreach (var w in workshops)
         Check(!string.IsNullOrWhiteSpace(st.Layout), "missing stage layout " + st.Text);
     }
 }
-Check(VisualLibrary.Match(workshops, "vsslssmod:vitals", null).Length == 0, "no conceptual button");
-Check(VisualLibrary.Match(workshops, "stack", "spinningwheel:hpspinningwheel-oak-north").Length > 0, "variant match");
-Check(VisualLibrary.Match(workshops, "stack", "game:basket-normal-reed")[0].Mod == "rkncrafting", "output match");
-Console.WriteLine($"PASS  {workshops.Length} workshops, {workshops.Sum(w => w.Steps.Length)} stages, native page associations and both languages");
+Console.WriteLine($"PASS  {workshops.Length} workshop records and both languages");
+foreach (var lang in languages)
+    foreach (var key in new[] { "start-tutorial", "tutorial-active", "lessons", "community-menu",
+        "goal-have", "goal-place", "goal-hold", "goal-key", "grid", "variant" })
+        Check(lang[key].Exists, "missing tutorial language " + key);
+var tracked = Stack("test:tutorial-output", 2);
+var buildSteps = new TutorialStepBase[]
+{
+    new GoalStep(api, new Goal("have", tracked.Collectible.Code.ToString(), 2), 0,
+        new ItemStack(tracked.Collectible), "seraphguidepackage"),
+    new GoalStep(api, new Goal("place", "test:tutorial-block"), 1,
+        new ItemStack(tracked.Collectible), "seraphguidepackage")
+};
+var monitored = new FieldTutorial(api, null,
+    new Course("test-workbench", "tools", "test", [], [new Goal("have", tracked.Collectible.Code.ToString(), 2),
+        new Goal("place", "test:tutorial-block")]), "Workbench", buildSteps);
+((ITutorial)monitored).Load();
+hotbar.Clear();
+bags.Clear();
+bags.Add(tracked);
+Check(((ITutorial)monitored).OnStateUpdate(step => step.DoCheckPlayerInventory(manager)) &&
+    monitored.Current == buildSteps[1], "tutorial inventory quantity advances to placement goal");
+var placed = new Block { Code = new AssetLocation("test:tutorial-block") };
+Check(((ITutorial)monitored).OnStateUpdate(step => step.OnBlockPlaced(null, placed, null)) &&
+    monitored.Complete, "tutorial placement goal completes course");
+Console.WriteLine("PASS  Handbook courses track inventory and placed-block goals");
 tutorial.Skip(99);
 Check(tutorial.Complete && tutorial.GetTutorialSteps(false).Count == 32, "single first steps");
 foreach (var step in tutorial.GetTutorialSteps(false))
@@ -311,7 +332,7 @@ foreach (var (mode, path, recipe) in new (string, string, LayeredVoxelRecipe)[] 
     ("clay","clayforming/bowl",new ClayFormingRecipe()),
     ("forge","smithing/plate",new SmithingRecipe()) })
 {
-    var source = File.ReadAllText(@"D:\MVL\Release\1.22.7\assets\survival\recipes\" + path + ".json");
+    var source = File.ReadAllText(Path.Combine(gameDir, "assets", "survival", "recipes", path + ".json"));
     recipe.Pattern = Newtonsoft.Json.Linq.JObject.Parse(source)["pattern"].ToObject<string[][]>();
     recipe.GenVoxels();
     var atlasPos = new TextureAtlasPosition { atlasTextureId = 7, x1=.125f, y1=.25f };
@@ -374,7 +395,7 @@ foreach (var (mode, path, recipe) in new (string, string, LayeredVoxelRecipe)[] 
 }
 Console.WriteLine("PASS  RKN hand tools, quantities and four real game voxel recipes");
 var shape = Newtonsoft.Json.JsonConvert.DeserializeObject<Shape>(File.ReadAllText(
-    @"D:\MVL\Release\1.22.7\assets\game\shapes\entity\humanoid\seraph.json"));
+    Path.Combine(gameDir, "assets", "game", "shapes", "entity", "humanoid", "seraph.json")));
 shape.InitForAnimations(Stub.For<ILogger>((_, _) => null), "test");
 var rig = new ClientAnimator(() => 1d, shape.Animations, shape.Elements, shape.JointsById);
 var bones = rig.Matrices.ToArray();
@@ -450,18 +471,18 @@ Check(localChatMessage?.Contains("手册。<br><a href=\"handbook://tab-tutorial
 var modInfo = JsonObject.FromJson(File.ReadAllText("modinfo.json"));
 var package = JsonObject.FromJson(File.ReadAllText("package/modinfo.json"));
 Check(modInfo["modid"].AsString() == "seraphguide" && package["modid"].AsString() == "seraphguidepackage"
-    && package["dependencies"]["seraphguide"].AsString() == "1.0.0", "mod IDs and dependency");
+    && package["dependencies"]["seraphguide"].AsString() == "1.0.1", "mod IDs and dependency");
 foreach (var info in new[] { modInfo, package })
     Check(info["side"].AsString() == "Universal" && info["requiredOnClient"].AsBool()
-        && info["requiredOnServer"].AsBool() && info["version"].AsString() == "1.0.0", "universal metadata");
+        && info["requiredOnServer"].AsBool() && info["version"].AsString() == "1.0.1", "universal metadata");
 foreach (var locale in new[] { "zh-cn", "en" })
 {
     var lang = JsonObject.FromJson(File.ReadAllText($"assets/seraphguide/lang/{locale}.json"));
     foreach (var id in vanillaSteps) Check(lang[id].Exists, "missing base " + id);
 }
 Console.WriteLine("PASS  Both universal manifests, package dependency and core-only translations");
-using (var hooks = new VisualLibrary(null)) { }
-Console.WriteLine("PASS  Client handbook and visibility patches install and unload");
+using (var hooks = new TutorialProtection(null)) { }
+Console.WriteLine("PASS  Tutorial HUD protection patches install and unload");
 long elapsed = 1000;
 var events = Stub.For<IServerEventAPI>((name, _) => name == "RegisterGameTickListener" ? 1L : null);
 var serverWorld = Stub.For<IServerWorldAccessor>((name, _) => name == "get_ElapsedMilliseconds" ? elapsed : null);
@@ -517,7 +538,7 @@ using (var guard = new BeginnerProtection(server))
 }
 Console.WriteLine("PASS  Protection, visibility, config, expiry, identity and replay checks");
 
-if (args.Contains("--gl")) RenderCheck.Run(@"D:\MVL\Release\1.22.7", Check);
+if (args.Contains("--gl")) RenderCheck.Run(gameDir, Check);
 
 sealed class NamingWindow(ICoreClientAPI api) : GuiDialog(api)
 {

@@ -20,7 +20,8 @@ internal sealed class GuideClient : IDisposable
     private readonly GuideBook book;
     private readonly long listener;
     private readonly ChineseTextLayout textLayout = new();
-    internal readonly VisualLibrary Visuals;
+    private readonly TutorialProtection tutorialProtection;
+    internal TutorialCatalog Courses { get; private set; }
     private bool firstRun;
     private long nextHeartbeat;
     private string filename;
@@ -32,6 +33,7 @@ internal sealed class GuideClient : IDisposable
     private ITutorial Tutorial => system.Tutorials["firststeps"];
     private HudTutorial Hud => Api.Gui.LoadedGuis.OfType<HudTutorial>().FirstOrDefault();
     internal bool Active => system.CurrentTutorial == "firststeps";
+    internal bool IsActive(string code) => system.CurrentTutorial == code;
     internal bool Showing => Hud?.IsOpened() == true;
     internal bool Finished => Tutorial.Complete;
     internal string Progress => T("course") + "　" + ((PackFirstSteps)Tutorial).ProgressText;
@@ -45,7 +47,13 @@ internal sealed class GuideClient : IDisposable
         textLayout.Apply();
         this.system = system;
         system.Tutorials["firststeps"] = new PackFirstSteps(api, this);
-        Visuals = new VisualLibrary(this);
+        if (HasMod("seraphguidepackage") && api.Assets != null)
+        {
+            var chapters = api.Assets.Get("seraphguidepackage:config/chapters.json").ToObject<Chapter[]>();
+            Courses = new TutorialCatalog(api, chapters);
+            Courses.Register(system, this);
+        }
+        tutorialProtection = new TutorialProtection(this);
         book = new GuideBook(this);
         handbook = api.ModLoader.GetModSystem<ModSystemSurvivalHandbook>();
         handbook.OnInitCustomPages += book.AddPages;
@@ -73,7 +81,7 @@ internal sealed class GuideClient : IDisposable
     private void OnKey(KeyEvent e) => RecordBinding(e.KeyCode);
     private void OnMouse(MouseEvent e) => RecordBinding(240 + (int)e.Button);
 
-    // A visual acknowledgement only. Crafting steps still require the actual output.
+    // Input acknowledgement only. Crafting steps still require the actual output.
     private void RecordBinding(int key)
     {
         if (!Active || key <= 0 || !Api.Input.MouseGrabbed) return;
@@ -124,7 +132,6 @@ internal sealed class GuideClient : IDisposable
     {
         usedBindings.Clear();
         bindingsHash = MappingHash(Api.Input.HotKeys.ValuesOrdered);
-        Visuals.RefreshBindings();
         if (Active) Hud?.loadHud(Tutorial.PageCode);
         Refresh();
     }
@@ -269,20 +276,25 @@ internal sealed class GuideClient : IDisposable
     [UnsafeAccessor(UnsafeAccessorKind.Method, Name = "StopActiveTutorial")]
     private static extern void StopActive(ModSystemTutorial tutorial);
 
-    internal void Advance(TutorialStepBase expected)
+    internal void Advance(TutorialStepBase expected, string code = "firststeps")
     {
-        if (!Active || Finished || !ReferenceEquals(((PackFirstSteps)Tutorial).GetTutorialSteps(true).FirstOrDefault(), expected)) return;
-        Tutorial.Skip(1);
-        if (Finished)
-        {
-            StopActive(system);
-            if (preference != null) preference.Resume = false;
-            Save();
-        }
-        else Hud?.loadHud(Tutorial.PageCode);
+        if (!IsActive(code)) return;
+        var tutorial = system.Tutorials[code];
+        if (tutorial.Complete || !ReferenceEquals(tutorial.GetTutorialSteps(true).FirstOrDefault(), expected)) return;
+        tutorial.Skip(1);
+        if (!tutorial.Complete) Hud?.loadHud(tutorial.PageCode);
         Refresh();
     }
 
+    internal void StartCourse(string code)
+    {
+        if (code == "firststeps") { Start(Finished); return; }
+        if (Courses?.ForCode(code) is not { } course) return;
+        initialized = true;
+        ((ITutorial)course).Load();
+        CloseHandbook();
+        system.StartTutorial(code, course.Complete);
+    }
     internal void Toggle()
     {
         if (!Active) return;
@@ -328,7 +340,7 @@ internal sealed class GuideClient : IDisposable
         Api.Event.MouseDown -= OnMouse;
         Api.Event.UnregisterGameTickListener(listener);
         handbook.OnInitCustomPages -= book.AddPages;
-        Visuals.Dispose();
+        tutorialProtection.Dispose();
         textLayout.Dispose();
     }
 }
