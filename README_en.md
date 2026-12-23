@@ -1,8 +1,10 @@
 # Seraph Survival Guide
 
-A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by HansJack. The project consists of a framework mod and a content mod. Both are universal client-and-server mods at version `1.0.0`.
+A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by HansJack. The project consists of a framework mod and a content mod. Both are universal client-and-server mods at version `1.0.2`.
 
 ## Installation
+
+See the [English changelog](CHANGELOG_en.md) for release history.
 
 | Archive | Mod ID | Purpose |
 | --- | --- | --- |
@@ -11,7 +13,39 @@ A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by
 
 The framework can be installed by itself and uses the vanilla first-steps tutorial. Install both archives on the client and server to use this project's modpack lessons. Replace older archives and restart the game or server after updating. When migrating from the legacy `vsssgmod` archive, remove it to prevent duplicate loading.
 
-The project targets Vintage Story `1.22.7`. The framework declares dependencies on game and survival version `1.22.7`. The content package depends on `seraphguide` `1.0.0`.
+The project targets Vintage Story `1.22.7`. The framework declares dependencies on game and survival version `1.22.7`. The content package depends on `seraphguide` `1.0.2`.
+
+## Compatibility
+
+The content package detects compatibility by mod ID. When a listed mod is installed, its related chapter, handbook pages, and tutorial goals are enabled. Missing mods remain hidden. The table covers every compatibility entry in the modpack configuration. Display names may vary by version.
+
+| Chapter | Compatible mod IDs |
+| --- | --- |
+| `quickstart` | `seraphguidepackage` |
+| `controls` | `betterhandbook`, `betterentityinteraction`, `precisepickedup`, `extrainfo`, `pinyinsearch`, `betterchinese`, `chineselinebreak`, `fontsettings`, `vscnlangpack`, `vscnlangpackupdater`, `unbindhotkeys`, `hudclockpatch` |
+| `tools` | `toolsmith`, `toolsmithweapons` |
+| `craft` | `rkncrafting`, `grasstoropes`, `duncansgrass` |
+| `water` | `vsslssmod`, `realisticwater`, `tankardsandgoblets` |
+| `logging` | `loggingmod` |
+| `fire` | `realsmoke`, `realsmokeqppatch`, `candela`, `torchesheat`, `clickuptorches`, `oillampsanywhere`, `pyrogenesiscontinued`, `smokescent`, `rkncrafting`, `vsslssmod`, `portcullis` |
+| `climate` | `betterandimprovedweather2`, `dynamicseasonaltemperature`, `condensation`, `comfybeds`, `seasonalflowers` |
+| `care` | `downed`, `dead`, `progressivebleeding` |
+| `clean` | `soapandlyecontinued` |
+| `food` | `foragersgamble`, `primitivesurvival`, `stickroast`, `rusticcookery`, `stonebakeoven`, `slowtox`, `herbalinfusions` |
+| `storage` | `foodshelves`, `purposefulstorage`, `storagetweaks`, `offlinenospoil`, `longtermfood`, `ovensmoking`, `fieldsofsalt`, `rusticcookery`, `cottageindustry` |
+| `farm` | `chinesefarming`, `farmingrevamped`, `invfarming`, `wildfarmingfork`, `naturalfertilizer`, `ashes` |
+| `animals` | `catchlivestock`, `flocks`, `genelib`, `butchering`, `butcheringseraphlevelingcompatibility`, `hideracks`, `bloodtrail` |
+| `cloth` | `spinningwheel` |
+| `mining` | `visibleoresandminerals`, `stonepickaxe`, `stonequarryrepckfipil`, `em`, `smithingplusplus`, `betternails`, `seraphleveling`, `classesremoved` |
+| `build` | `vscngroundworks`, `desirepaths`, `fastpackeddirtpaths`, `easybuilding`, `scaffolding`, `vsroofing`, `chiseltools`, `cbr`, `chiseledwallmounting`, `freeplace`, `kevinsfurniture`, `survivalcomplements` |
+| `clay` | `bricklayers`, `brickyard`, `glazedpots` |
+| `industry` | `thetruearchimedesscrew`, `realisticrapids`, `tandemwaterwheelfix`, `cottageindustry` |
+| `map` | `algernonsterrainsampler`, `watersheds`, `terraprety`, `immersivemaps`, `chinesecompass`, `spyglassfork`, `creaturefootsteps`, `footprints`, `opttageia`, `crawlanddive` |
+| `haul` | `carryon`, `carryonlib`, `cartcarryonpatch`, `cartwrightscaravan`, `equusferus`, `jaunt`, `mountlogoutguard`, `shipwright`, `walkableentities`, `ziplines`, `mineshaftelevator` |
+| `village` | `vsscsmod`, `vsscpmod`, `simplevoicechat`, `vsmechanicallocks`, `portcullis`, `vsrestraints`, `tranqarrows` |
+| `trade` | `vinconomy`, `commercially`, `coinage`, `billposting`, `envelopes` |
+| `arts` | `vintagecanvas`, `vsinstrumentsredux`, `vsinstrumentsreduxexpansionc`, `vsdirector`, `vsimgui` |
+| `help` | `gui`, `jsonpatcheslib`, `komet`, `launchergoauth`, `serverbridge`, `vsslssmoddebug` |
 
 ## Player guide
 
@@ -56,7 +90,7 @@ Tests cover tutorial steps and progress, configuration and protection, language 
 ## Documents
 
 - [简体中文说明](README.md)
-- [Changelog](CHANGELOG.md)
+- [Changelog](CHANGELOG_en.md)
 - [Lesson content guide](CONTENT-GUIDE.md)
 - [MIT License](LICENSE)
 - [Third-party notices](THIRD-PARTY-NOTICES.md)

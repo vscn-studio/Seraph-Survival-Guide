@@ -1,6 +1,6 @@
 # Seraph Survival Guide
 
-适用于 Vintage Story 1.22.7 的新手引导与实操教程模组，作者 HansJack。项目由底层功能模组和教学内容模组组成，两个模组版本均为 `1.0.0`，均为双端模组。
+适用于 Vintage Story 1.22.7 的新手引导与实操教程模组，作者 HansJack。项目由底层功能模组和教学内容模组组成，两个模组版本均为 `1.0.2`，均为双端模组。
 
 ## 安装
 
@@ -11,7 +11,39 @@
 
 单独安装底层模组时使用原版新手流程。使用本项目的整合包教学时，客户端和服务端都需要安装两个 ZIP。更新时替换旧版本并重启游戏或服务器。若从旧版 `vsssgmod` 迁移，请先移除旧 ZIP，避免重复加载。
 
-底层模组依赖游戏和生存模组 `1.22.7`，教学包依赖 `seraphguide` `1.0.0`。
+底层模组依赖游戏和生存模组 `1.22.7`，教学包依赖 `seraphguide` `1.0.2`。
+
+## 兼容模组
+
+教学包按模组 ID 识别兼容内容。安装对应模组后，相关章节、手册页和教程目标会自动启用。未安装的模组不会显示对应内容。下表覆盖整合包配置中的全部兼容项，模组显示名称可能随版本变化。
+
+| 章节 | 兼容模组 ID |
+| --- | --- |
+| `quickstart` | `seraphguidepackage` |
+| `controls` | `betterhandbook`, `betterentityinteraction`, `precisepickedup`, `extrainfo`, `pinyinsearch`, `betterchinese`, `chineselinebreak`, `fontsettings`, `vscnlangpack`, `vscnlangpackupdater`, `unbindhotkeys`, `hudclockpatch` |
+| `tools` | `toolsmith`, `toolsmithweapons` |
+| `craft` | `rkncrafting`, `grasstoropes`, `duncansgrass` |
+| `water` | `vsslssmod`, `realisticwater`, `tankardsandgoblets` |
+| `logging` | `loggingmod` |
+| `fire` | `realsmoke`, `realsmokeqppatch`, `candela`, `torchesheat`, `clickuptorches`, `oillampsanywhere`, `pyrogenesiscontinued`, `smokescent`, `rkncrafting`, `vsslssmod`, `portcullis` |
+| `climate` | `betterandimprovedweather2`, `dynamicseasonaltemperature`, `condensation`, `comfybeds`, `seasonalflowers` |
+| `care` | `downed`, `dead`, `progressivebleeding` |
+| `clean` | `soapandlyecontinued` |
+| `food` | `foragersgamble`, `primitivesurvival`, `stickroast`, `rusticcookery`, `stonebakeoven`, `slowtox`, `herbalinfusions` |
+| `storage` | `foodshelves`, `purposefulstorage`, `storagetweaks`, `offlinenospoil`, `longtermfood`, `ovensmoking`, `fieldsofsalt`, `rusticcookery`, `cottageindustry` |
+| `farm` | `chinesefarming`, `farmingrevamped`, `invfarming`, `wildfarmingfork`, `naturalfertilizer`, `ashes` |
+| `animals` | `catchlivestock`, `flocks`, `genelib`, `butchering`, `butcheringseraphlevelingcompatibility`, `hideracks`, `bloodtrail` |
+| `cloth` | `spinningwheel` |
+| `mining` | `visibleoresandminerals`, `stonepickaxe`, `stonequarryrepckfipil`, `em`, `smithingplusplus`, `betternails`, `seraphleveling`, `classesremoved` |
+| `build` | `vscngroundworks`, `desirepaths`, `fastpackeddirtpaths`, `easybuilding`, `scaffolding`, `vsroofing`, `chiseltools`, `cbr`, `chiseledwallmounting`, `freeplace`, `kevinsfurniture`, `survivalcomplements` |
+| `clay` | `bricklayers`, `brickyard`, `glazedpots` |
+| `industry` | `thetruearchimedesscrew`, `realisticrapids`, `tandemwaterwheelfix`, `cottageindustry` |
+| `map` | `algernonsterrainsampler`, `watersheds`, `terraprety`, `immersivemaps`, `chinesecompass`, `spyglassfork`, `creaturefootsteps`, `footprints`, `opttageia`, `crawlanddive` |
+| `haul` | `carryon`, `carryonlib`, `cartcarryonpatch`, `cartwrightscaravan`, `equusferus`, `jaunt`, `mountlogoutguard`, `shipwright`, `walkableentities`, `ziplines`, `mineshaftelevator` |
+| `village` | `vsscsmod`, `vsscpmod`, `simplevoicechat`, `vsmechanicallocks`, `portcullis`, `vsrestraints`, `tranqarrows` |
+| `trade` | `vinconomy`, `commercially`, `coinage`, `billposting`, `envelopes` |
+| `arts` | `vintagecanvas`, `vsinstrumentsredux`, `vsinstrumentsreduxexpansionc`, `vsdirector`, `vsimgui` |
+| `help` | `gui`, `jsonpatcheslib`, `komet`, `launchergoauth`, `serverbridge`, `vsslssmoddebug` |
 
 ## 玩家使用
 
