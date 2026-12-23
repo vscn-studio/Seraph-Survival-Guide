@@ -1,4 +1,3 @@
-using System.Net;
 using HarmonyLib;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -41,13 +40,11 @@ internal sealed class TutorialCatalog
         foreach (var chapter in chapters)
         foreach (var output in chapter.Recipes.Where(code => !covered.Contains(code)))
         {
-            var item = api.World.GetItem(new AssetLocation(output));
-            var block = api.World.GetBlock(new AssetLocation(output));
-            var collectible = (CollectibleObject)item ?? block;
+            var collectible = GuideContent.ResolveTarget(api.World, output);
             if (collectible == null) continue;
             int index = Array.IndexOf(chapter.Recipes, output);
             Add(new Course("recipe-" + chapter.Id + "-" + index, chapter.Id, collectible.Code.Domain, [],
-                [new Goal(block != null ? "place" : "have", collectible.Code.ToString(), 1, "seraphguidepackage:grid")]),
+                [new Goal(collectible is Block ? "place" : "have", collectible.Code.ToString(), 1, "seraphguidepackage:grid")]),
                 collectible.GetHeldItemName(new ItemStack(collectible)));
         }
         if (chapters.Any(c => c.Id == "village") && api.ModLoader?.GetMod("vsscsmod") != null)
@@ -85,18 +82,11 @@ internal sealed class TutorialCatalog
         return new Goal(action, target, 1, step.Text);
     }
 
-    private CollectibleObject ResolveOutput(string code) =>
-        (CollectibleObject)api.World.GetItem(new AssetLocation(code)) ?? api.World.GetBlock(new AssetLocation(code));
-
     private void Add(Course course, string title)
     {
         if (course.Steps.Length == 0 || courses.ContainsKey(course.Code)) return;
         var tasks = course.Steps.Select((goal, i) =>
-        {
-            var collectible = ResolveOutput(goal.Target.TrimEnd('*')) ??
-                new Item { Code = new AssetLocation(goal.Target.TrimEnd('*')) };
-            return (TutorialStepBase)new GoalStep(api, goal, i, new ItemStack(collectible), "seraphguidepackage");
-        }).ToArray();
+            (TutorialStepBase)new GoalStep(api, goal, i, "seraphguidepackage")).ToArray();
         courses.Add(course.Code, new FieldTutorial(api, null, course, title, tasks));
     }
 

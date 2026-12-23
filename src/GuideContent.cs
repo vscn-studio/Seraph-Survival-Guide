@@ -40,6 +40,19 @@ internal sealed class GuideContent(GuideClient client)
         return matching.Take(6).ToArray();
     }
 
+    internal static CollectibleObject ResolveTarget(IWorldAccessor world, string code)
+    {
+        var location = new AssetLocation(code);
+        if (code.EndsWith('*'))
+        {
+            string prefix = location.Path[..^1];
+            return world.Collectibles.FirstOrDefault(c => c?.Code != null && !c.IsMissing &&
+                c.Code.Domain == location.Domain && c.Code.Path.StartsWith(prefix, StringComparison.Ordinal));
+        }
+        if (world.GetItem(location) is { IsMissing: false } item) return item;
+        return world.GetBlock(location) is { IsMissing: false } block ? block : null;
+    }
+
     private void OpenItem(ItemStack stack)
     {
         if (stack?.Collectible == null) return;
@@ -77,8 +90,7 @@ internal sealed class GuideContent(GuideClient client)
         }
 
         // If a server removed a recipe, go to the actual handbook entry rather than inventing a grid.
-        var location = new AssetLocation(code);
-        var collectible = (CollectibleObject)api.World.GetItem(location) ?? api.World.GetBlock(location);
+        var collectible = ResolveTarget(api.World, code);
         if (collectible == null) return;
         var stack = new ItemStack(collectible);
         Parts.Add(new SlideshowItemstackTextComponent(api, [stack], 34, EnumFloat.Inline, OpenItem));

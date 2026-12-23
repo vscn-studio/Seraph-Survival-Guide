@@ -4,6 +4,18 @@
 
 This file records confirmed release information for both mods. Versions are defined by their respective `modinfo.json` files.
 
+## 1.0.3 — 2026-12-24
+
+**中文**
+- 修复手册教程和右上角提示中显示 `vsslssmod:item-drainpot` 等内部编号的问题。物品和方块目标现在显示游戏原生图标。
+- 支持通配符的目标会显示一个匹配变体的图标。找不到目标时会提示「目标不可用」。
+- 补齐「看向方块」步骤的中英文提示。
+
+**English**
+- Fixed internal identifiers such as `vsslssmod:item-drainpot` appearing in handbook tutorials and the tutorial HUD. Item and block goals now show native game icons.
+- Wildcard goals show an icon for a matching variant. If the target is unavailable, the tutorial says so.
+- Added the missing Chinese and English prompts for steps that ask players to look at a block.
+
 ## 1.0.2 — 2026-12-23
 
 **中文**

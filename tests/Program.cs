@@ -17,6 +17,7 @@ var gameDir = Environment.GetEnvironmentVariable("SERAPH_GAME_DIR") ?? @"D:\MVL\
 var files = new Dictionary<string, JsonObject>();
 var player = (TestClient)RuntimeHelpers.GetUninitializedObject(typeof(TestClient));
 var items = new Dictionary<int, Item>();
+var targets = new List<CollectibleObject>();
 var worldId = "world1";
 long clientTime = 0;
 var firepit = new BlockEntityFirepit();
@@ -27,6 +28,9 @@ var world = Stub.For<IClientWorldAccessor>((m, a) => m switch
     "get_Rand" => random,
     "get_BlockAccessor" => blocks,
     "get_Player" => player, "get_SavegameIdentifier" => worldId,
+    "get_Collectibles" => targets,
+    "GetItem" when a[0] is AssetLocation code => targets.OfType<Item>().FirstOrDefault(i => i.Code == code),
+    "GetBlock" when a[0] is AssetLocation code => targets.OfType<Block>().FirstOrDefault(b => b.Code == code),
     "GetItem" => items[(int)a[0]], _ => null
 });
 var textUtil = new TextDrawUtil();
@@ -275,15 +279,13 @@ foreach (var w in workshops)
 Console.WriteLine($"PASS  {workshops.Length} workshop records and both languages");
 foreach (var lang in languages)
     foreach (var key in new[] { "start-tutorial", "tutorial-active", "lessons", "community-menu",
-        "goal-have", "goal-place", "goal-hold", "goal-key", "grid", "variant" })
+        "goal-have", "goal-place", "goal-hold", "goal-look", "goal-key", "missing-target", "grid", "variant" })
         Check(lang[key].Exists, "missing tutorial language " + key);
 var tracked = Stack("test:tutorial-output", 2);
 var buildSteps = new TutorialStepBase[]
 {
-    new GoalStep(api, new Goal("have", tracked.Collectible.Code.ToString(), 2), 0,
-        new ItemStack(tracked.Collectible), "seraphguidepackage"),
-    new GoalStep(api, new Goal("place", "test:tutorial-block"), 1,
-        new ItemStack(tracked.Collectible), "seraphguidepackage")
+    new GoalStep(api, new Goal("have", tracked.Collectible.Code.ToString(), 2), 0, "seraphguidepackage"),
+    new GoalStep(api, new Goal("place", "test:tutorial-block"), 1, "seraphguidepackage")
 };
 var monitored = new FieldTutorial(api, null,
     new Course("test-workbench", "tools", "test", [], [new Goal("have", tracked.Collectible.Code.ToString(), 2),
@@ -415,6 +417,7 @@ foreach (var m in new[] { "work", "knap", "forge", "split", "pair", "feed", "sho
 Console.WriteLine("PASS  Seven scrubbed Seraph poses, hand sockets and original player animation isolation");
 var originalLanguages = new[] { "zh-cn", "zh-tw", "en" }.ToDictionary(code => code,
     code => Lang.AvailableLanguages.GetValueOrDefault(code));
+var originalLocale = Lang.CurrentLocale;
 try
 {
     var simplified = new TranslationService("zh-cn", null);
@@ -433,9 +436,49 @@ try
     }
     Check(simplified.LineBreakBehavior == EnumLinebreakBehavior.AfterWord &&
         traditional.LineBreakBehavior == EnumLinebreakBehavior.Default, "restore original line breaking");
+
+    if (args.Contains("--layout"))
+    {
+        Lang.ChangeLanguage("zh-cn");
+        Lang.AvailableLanguages["zh-cn"] = Stub.For<ITranslationService>((method, a) => method switch
+        {
+            "HasTranslation" => true,
+            "Get" => string.Format(languages[0][((string)a[0]).Split(':').Last()].AsString(), (object[])a[1]),
+            "get_LineBreakBehavior" => EnumLinebreakBehavior.AfterCharacter,
+            _ => throw new NotSupportedException(method)
+        });
+        RuntimeEnv.GUIScale = 1;
+        var font = CairoFont.WhiteSmallText().WithFont("Microsoft YaHei");
+        var drain = workshops.SelectMany(w => w.Steps).Single(s => s.Layout == "filter-0");
+        var hold = new GoalStep(api, new Goal("hold", drain.Part, Hint: drain.Text), 0, "seraphguidepackage");
+        var unavailable = hold.GetText(font);
+        Check(unavailable.OfType<RichTextComponent>().Any(t => t.DisplayText.Contains("目标不可用")) &&
+            !unavailable.OfType<ItemstackComponentBase>().Any(), "no fabricated item before registration");
+        foreach (var part in unavailable) part.Dispose();
+        var pot = new Block { Code = new AssetLocation("vsslssmod:drainpot") };
+        targets.AddRange([new Item { Code = pot.Code, IsMissing = true }, pot, tracked.Collectible]);
+        void CheckIcon(GoalStep step, CollectibleObject expected)
+        {
+            var parts = step.GetText(font);
+            var icon = parts.OfType<SlideshowItemstackTextComponent>().Single();
+            Check(icon.Itemstacks.Single().Collectible == expected && icon.Float == EnumFloat.Inline &&
+                !parts.OfType<RichTextComponent>().Any(t => t.DisplayText.Contains(expected.Code.Domain + ":")),
+                "native inline tutorial icon for " + expected.Code);
+            foreach (var part in parts) part.Dispose();
+        }
+        CheckIcon(hold, pot);
+        CheckIcon(new GoalStep(api, new Goal("look", "vsslssmod:drain*"), 0, "seraphguidepackage"), pot);
+        CheckIcon((GoalStep)buildSteps[0], tracked.Collectible);
+        var key = new GoalStep(api, new Goal("key", PracticeStep.Roster), 0, "seraphguidepackage");
+        var keyParts = key.GetText(font);
+        Check(keyParts.OfType<HotkeyComponent>().Count() == 1, "tutorial hotkey remains a keycap");
+        foreach (var part in keyParts) part.Dispose();
+        Console.WriteLine("PASS  Tutorial target icons, delayed registration, variants and hotkeys");
+    }
 }
 finally
 {
+    Lang.ChangeLanguage(originalLocale);
     foreach (var (code, language) in originalLanguages)
         if (language == null) Lang.AvailableLanguages.Remove(code);
         else Lang.AvailableLanguages[code] = language;
@@ -471,10 +514,10 @@ Check(localChatMessage?.Contains("手册。<br><a href=\"handbook://tab-tutorial
 var modInfo = JsonObject.FromJson(File.ReadAllText("modinfo.json"));
 var package = JsonObject.FromJson(File.ReadAllText("package/modinfo.json"));
 Check(modInfo["modid"].AsString() == "seraphguide" && package["modid"].AsString() == "seraphguidepackage"
-    && package["dependencies"]["seraphguide"].AsString() == "1.0.2", "mod IDs and dependency");
+    && package["dependencies"]["seraphguide"].AsString() == "1.0.3", "mod IDs and dependency");
 foreach (var info in new[] { modInfo, package })
     Check(info["side"].AsString() == "Universal" && info["requiredOnClient"].AsBool()
-        && info["requiredOnServer"].AsBool() && info["version"].AsString() == "1.0.2", "universal metadata");
+        && info["requiredOnServer"].AsBool() && info["version"].AsString() == "1.0.3", "universal metadata");
 foreach (var locale in new[] { "zh-cn", "en" })
 {
     var lang = JsonObject.FromJson(File.ReadAllText($"assets/seraphguide/lang/{locale}.json"));

@@ -116,14 +116,13 @@ internal sealed class FieldStepView(GuideClient client, FieldTutorial course, Tu
 internal sealed class GoalStep : TutorialStepReceive
 {
     internal readonly Goal Goal;
-    private readonly ItemStack example;
+    private CollectibleObject example;
     internal bool Grid => Goal.Hint == "seraphguidepackage:grid";
 
-    internal GoalStep(ICoreClientAPI api, Goal goal, int number, ItemStack example, string domain)
+    internal GoalStep(ICoreClientAPI api, Goal goal, int number, string domain)
         : base(api, domain + ":goal-" + goal.Action, _ => false, EnumReceiveType.Collect, goal.Count)
     {
         Goal = goal;
-        this.example = example;
         code = "step-" + number;
     }
 
@@ -170,12 +169,19 @@ internal sealed class GoalStep : TutorialStepReceive
         return Set(found);
     }
 
+    private string TargetMarkup()
+    {
+        if (Goal.Action == "key") return "<hk>" + Goal.Target + "</hk>";
+        example ??= GuideContent.ResolveTarget(capi.World, Goal.Target);
+        string domain = text.Split(':')[0];
+        if (example == null) return Lang.Get(domain + ":missing-target");
+        string icon = $"<itemstack type=\"{example.ItemClass.Name()}\">{example.Code}</itemstack>";
+        return Goal.Target.EndsWith('*') ? Lang.Get(domain + ":variant", icon) : icon;
+    }
+
     public override RichTextComponentBase[] GetText(CairoFont font)
     {
-        string target = Goal.Action == "key" ? "<hk>" + Goal.Target + "</hk>" :
-            WebUtility.HtmlEncode(example?.GetName() ?? Goal.Target);
-        if (Goal.Target.EndsWith('*')) target = Lang.Get(text.Split(':')[0] + ":variant", target);
-        var value = Lang.Get(text, target, watcher.QuantityAchieved, Goal.Count);
+        var value = Lang.Get(text, TargetMarkup(), watcher.QuantityAchieved, Goal.Count);
         if (Goal.Hint != null && Goal.Hint != "seraphguide:grid") value += "<br>" + Lang.Get(Goal.Hint);
         return VtmlUtil.Richtextify(capi, value, font);
     }

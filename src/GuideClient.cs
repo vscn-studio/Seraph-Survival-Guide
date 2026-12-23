@@ -47,12 +47,8 @@ internal sealed class GuideClient : IDisposable
         textLayout.Apply();
         this.system = system;
         system.Tutorials["firststeps"] = new PackFirstSteps(api, this);
-        if (HasMod("seraphguidepackage") && api.Assets != null)
-        {
-            var chapters = api.Assets.Get("seraphguidepackage:config/chapters.json").ToObject<Chapter[]>();
-            Courses = new TutorialCatalog(api, chapters);
-            Courses.Register(system, this);
-        }
+        // The server's item and block registries are not ready at StartClientSide.
+        if (HasMod("seraphguidepackage")) api.Event.BlockTexturesLoaded += RegisterCourses;
         tutorialProtection = new TutorialProtection(this);
         book = new GuideBook(this);
         handbook = api.ModLoader.GetModSystem<ModSystemSurvivalHandbook>();
@@ -62,6 +58,14 @@ internal sealed class GuideClient : IDisposable
         api.Event.KeyDown += OnKey;
         api.Event.MouseDown += OnMouse;
         listener = api.Event.RegisterGameTickListener(Tick, 500);
+    }
+
+    private void RegisterCourses()
+    {
+        if (Courses != null) return;
+        var chapters = Api.Assets.Get("seraphguidepackage:config/chapters.json").ToObject<Chapter[]>();
+        Courses = new TutorialCatalog(Api, chapters);
+        Courses.Register(system, this);
     }
 
     private readonly HashSet<string> usedBindings = [];
@@ -340,6 +344,7 @@ internal sealed class GuideClient : IDisposable
 
     public void Dispose()
     {
+        Api.Event.BlockTexturesLoaded -= RegisterCourses;
         Api.Event.HotkeysChanged -= BindingsChanged;
         Api.Event.ChatMessage -= ChatMessage;
         Api.Event.KeyDown -= OnKey;

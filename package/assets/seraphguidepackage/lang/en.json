@@ -38,6 +38,8 @@
   "goal-have": "Collect and keep {0} ({1}/{2}).",
   "goal-place": "Place {0} ({1}/{2}).",
   "goal-hold": "Hold {0} in your main hand ({1}/{2}).",
+  "goal-look": "Look at {0} ({1}/{2}).",
+  "missing-target": "(target unavailable)",
   "goal-key": "Press {0} ({1}/{2}).",
   "grid": "Use the recipe below to complete this task.",
   "variant": "Any matching variant: {0}",
