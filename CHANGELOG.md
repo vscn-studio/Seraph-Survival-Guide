@@ -1,19 +1,24 @@
-# 更新日志
+# 更新日志 / Changelog
 
-本文件记录本仓库可确认的版本信息。版本号以两个模组各自的 `modinfo.json` 为准。
+本文记录本仓库可确认的版本信息。版本号以两个模组各自的 `modinfo.json` 为准。
 
-## [1.0.2] - 2026-12-23
+This file records confirmed release information for both mods. Versions are defined by their respective `modinfo.json` files.
 
-### 修复
+## 1.0.2 — 2026-12-23
 
+**中文**
 - 修复手册教程开始后无法取消的问题。
 - 教程进行中点击顶部按钮现在会调用原生停止教程逻辑，保存进度并关闭右上角提示。
 - 将进行中的按钮文案改为「停止教程」并同步更新中英文语言文件。
 
-## [1.0.1] - 2026-12-23
+**English**
+- Fixed handbook tutorials so they can be cancelled after starting.
+- The top button now calls the native stop-tutorial operation, saves progress, and closes the upper-right tutorial HUD.
+- Changed the active button label to “Stop tutorial” in English and Chinese.
 
-### 变更
+## 1.0.1 — 2026-12-23
 
+**中文**
 - 移除手册顶部的可视化按钮、可视化弹窗及其专用界面文案。
 - 将手册入口改为「开始教程」，并把整合包中的实操内容注册到原生教程系统。
 - 教程显示在手册「教程」页，并在右上角跟踪当前目标和进度。
@@ -21,17 +26,24 @@
 - 教程名称改为便于玩家搜索的操作名称，章节配方也会生成对应的收集或放置目标。
 - 更新中英文说明、教程维护文档和测试覆盖。
 
-## [1.0.0] - 2026-12-16
+**English**
+- Removed the handbook visualization button, visualization dialog, and dedicated visualization strings.
+- Replaced the handbook entry with “Start tutorial” and registered the modpack’s hands-on content with the native tutorial system.
+- Added tutorial pages and upper-right HUD tracking for practical goals.
+- Added detectable goals for inventory items, held items, placed blocks, looked-at blocks, and hotkeys.
+- Renamed tutorials with searchable action names and generated collection or placement goals for chapter recipes.
+- Updated documentation, translations, and automated checks.
 
-### 新增
+## 1.0.0 — 2026-12-16
 
-- `seraphguide` 底层模组，接入原版新手流程，提供服务端新手保护、手册入口和可视化演示框架。
-- `seraphguidepackage` 教学内容模组，依赖 `seraphguide` 1.0.0，提供整合包章节、步骤和实操演示。
+**中文**
+- `seraphguide` 底层模组，接入原版新手流程，提供服务端新手保护和手册教程入口。
+- `seraphguidepackage` 教学内容模组，提供整合包章节、步骤和实操内容。
 - 双端支持，适配 Vintage Story 1.22.7。
 - 教程步骤按玩家当前控制设置显示按键，并根据教程事件、背包物品和目标方块推进。
-- 可视化窗口可浏览使用游戏注册模型与配方数据的操作场景。
 
-### 说明
-
-- 初次发行的版本记录基于当前模组元数据和仓库内容整理。仓库未包含更早的正式发行日志。
-- 部分三维操作场景为手工编排的说明演示，播放比例与时长可能为可读性调整，具体游戏操作以教程文字和游戏界面为准。
+**English**
+- Added the `seraphguide` framework mod with first-steps integration, beginner protection, and handbook tutorial entry points.
+- Added the `seraphguidepackage` content mod with modpack chapters, tutorial steps, and practical content.
+- Added universal client-and-server support for Vintage Story 1.22.7.
+- Tutorial steps use the player’s current bindings and advance from tutorial events, inventory items, and targeted blocks.

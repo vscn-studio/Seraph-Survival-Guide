@@ -4,7 +4,7 @@ A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by
 
 ## Installation
 
-See the [English changelog](CHANGELOG_en.md) for release history.
+See the bilingual [changelog](CHANGELOG.md) for release history.
 
 | Archive | Mod ID | Purpose |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ Tests cover tutorial steps and progress, configuration and protection, language 
 ## Documents
 
 - [简体中文说明](README.md)
-- [Changelog](CHANGELOG_en.md)
+- [Changelog](CHANGELOG.md)
 - [Lesson content guide](CONTENT-GUIDE.md)
 - [MIT License](LICENSE)
 - [Third-party notices](THIRD-PARTY-NOTICES.md)
