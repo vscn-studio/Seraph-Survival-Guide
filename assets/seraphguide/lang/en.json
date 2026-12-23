@@ -46,6 +46,8 @@
   "more": "Read more",
   "included": "Related mods",
   "steps": "View steps",
+  "start-tutorial": "Start tutorial",
+  "tutorial-active": "Stop tutorial",
   "course": "First steps",
   "recipe": "Open with <hk>rkncrafting.start</hk> + <hk>secondarymouse</hk>. Place materials, then hold right-click.",
   "held-tools": "Hold",

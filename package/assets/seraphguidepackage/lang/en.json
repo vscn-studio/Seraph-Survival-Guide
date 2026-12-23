@@ -32,7 +32,7 @@
   "community": "Tap and release <hk>vsscs-tribe-roster</hk> to open the civilization menu. Holding it shows the roster only.",
   "next": "Return to Tutorials in the handbook for help. Confirm this step, then place the torch.",
   "start-tutorial": "Start tutorial",
-  "tutorial-active": "Tutorial in progress",
+  "tutorial-active": "Stop tutorial",
   "lessons": "All tutorials",
   "community-menu": "Open the tribe menu",
   "goal-have": "Collect and keep {0} ({1}/{2}).",

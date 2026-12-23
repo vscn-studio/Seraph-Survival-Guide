@@ -6,8 +6,8 @@
 
 | 安装包 | 模组 ID | 用途 |
 | --- | --- | --- |
-| `seraphguide-1.0.1.zip` | `seraphguide` | 新手教程接入、服务端新手保护和手册教程入口。 |
-| `seraphguidepackage-1.0.1.zip` | `seraphguidepackage` | 整合包章节和可监测的实操教程，依赖 `seraphguide` 1.0.1。 |
+| `seraphguide-1.0.2.zip` | `seraphguide` | 新手教程接入、服务端新手保护和手册教程入口。 |
+| `seraphguidepackage-1.0.2.zip` | `seraphguidepackage` | 整合包章节和可监测的实操教程，依赖 `seraphguide` 1.0.2。 |
 
 单独安装底层模组时使用原版新手流程。使用本项目的整合包教学时，客户端和服务端都需要安装两个 ZIP。更新时替换旧版本并重启游戏或服务器。若从旧版 `vsssgmod` 迁移，请先移除旧 ZIP，避免重复加载。
 

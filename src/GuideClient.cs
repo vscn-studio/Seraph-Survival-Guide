@@ -288,6 +288,12 @@ internal sealed class GuideClient : IDisposable
 
     internal void StartCourse(string code)
     {
+        if (IsActive(code))
+        {
+            StopActive(system);
+            Refresh();
+            return;
+        }
         if (code == "firststeps") { Start(Finished); return; }
         if (Courses?.ForCode(code) is not { } course) return;
         initialized = true;

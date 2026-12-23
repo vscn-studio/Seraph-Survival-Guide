@@ -6,8 +6,8 @@ A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by
 
 | Archive | Mod ID | Purpose |
 | --- | --- | --- |
-| `seraphguide-1.0.1.zip` | `seraphguide` | Tutorial integration, server-side beginner protection, and handbook tutorial entry points. |
-| `seraphguidepackage-1.0.1.zip` | `seraphguidepackage` | Modpack chapters and monitored hands-on tutorials. Requires `seraphguide` 1.0.1. |
+| `seraphguide-1.0.2.zip` | `seraphguide` | Tutorial integration, server-side beginner protection, and handbook tutorial entry points. |
+| `seraphguidepackage-1.0.2.zip` | `seraphguidepackage` | Modpack chapters and monitored hands-on tutorials. Requires `seraphguide` 1.0.2. |
 
 The framework can be installed by itself and uses the vanilla first-steps tutorial. Install both archives on the client and server to use this project's modpack lessons. Replace older archives and restart the game or server after updating. When migrating from the legacy `vsssgmod` archive, remove it to prevent duplicate loading.
 

@@ -46,6 +46,8 @@
   "more": "继续查阅",
   "included": "本章相关模组",
   "steps": "查看步骤",
+  "start-tutorial": "开始教程",
+  "tutorial-active": "停止教程",
   "course": "新手教程",
   "recipe": "按 <hk>rkncrafting.start</hk> + <hk>secondarymouse</hk>开台面。逐格右键放料，再长按右键制作。",
   "held-tools": "手持工具",

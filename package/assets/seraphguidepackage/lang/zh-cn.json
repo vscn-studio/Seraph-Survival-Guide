@@ -32,7 +32,7 @@
   "community": "<strong>文明模拟</strong><br>短按并松开 <hk>vsscs-tribe-roster</hk> 打开文明核心。长按只查看在线成员。",
   "next": "手册中的教程目录可以随时查阅。点「知道了」，再放下火把。",
   "start-tutorial": "开始教程",
-  "tutorial-active": "教程进行中",
+  "tutorial-active": "停止教程",
   "lessons": "全部教程",
   "community-menu": "打开部落菜单",
   "goal-have": "收集并保留 {0}（{1}/{2}）。",
