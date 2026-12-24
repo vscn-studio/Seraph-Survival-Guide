@@ -157,10 +157,19 @@ internal static class HandbookTutorialButton
         Current(__instance) = requested;
         return true;
     }
-    private static void PagePostfix(ModSystemTutorial __instance, string pagecode, ITutorial __state)
+    private static void PagePostfix(ModSystemTutorial __instance, string pagecode, ITutorial __state,
+        bool skipOld, ref RichTextComponentBase[] __result)
     {
         if (pagecode.StartsWith("tutorial-") && __instance.Tutorials.ContainsKey(pagecode["tutorial-".Length..]))
             Current(__instance) = __state;
+
+        // GetPageText appends a full-size step separator even after the last HUD item.
+        // It changes the last small line's baseline and reserves space below it.
+        if (skipOld && __result is [.., ProtectionNotice, RichTextComponent { DisplayText: "\n" } separator])
+        {
+            separator.Dispose();
+            __result = __result[..^1];
+        }
     }
     private static void Add(GuiHandbookPage __0, GuiComposer __1)
     {

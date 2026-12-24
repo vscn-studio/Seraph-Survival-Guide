@@ -1,5 +1,5 @@
 {
-  "protection": "Tutorial protection · {0} left\nStorage containers are blocked while\nhidden and immune. Attacking creatures\nor players is disabled.",
+  "protection": "Tutorial protection ends in {0}. You are hidden and immune. You cannot attack players or creatures, or use or break storage containers.",
   "move": "Move　{0} {1} {2} {3}<br>Jump　{4}　Sneak　{5}<br>Sprint　Hold {6} then press {0}.",
   "cursor": "Use {0} to free the cursor. Click Details for instructions or Skip to advance.",
   "stone": "Right-click loose flint or knappable rocks on the ground. Find {0} more. Granite and basalt work too.",

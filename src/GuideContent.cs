@@ -118,23 +118,39 @@ internal sealed class GuideContent(GuideClient client)
 internal sealed class ProtectionNotice : RichTextComponent
 {
     private readonly GuideClient client;
+    private string clock;
     internal int Seconds { get; private set; }
 
     internal ProtectionNotice(GuideClient client, int seconds)
         : base(client.Api, "", CairoFont.WhiteSmallText().WithFontSize(13).WithColor([1, .32, .32, 1]))
     {
         this.client = client;
-        // The Chinese language service allows breaks after every character. This
-        // notice contains a countdown and English words, so it uses only the
-        // explicit line breaks from the localized text.
-        linebreak = EnumLinebreakBehavior.None;
         SetTime(seconds);
     }
 
     internal void SetTime(int seconds)
     {
         Seconds = seconds;
-        DisplayText = client.T("protection", $"{seconds / 60:00}:{seconds % 60:00}");
+        clock = $"{seconds / 60:00}:{seconds % 60:00}";
+        DisplayText = client.T("protection", clock);
+    }
+
+    public override EnumCalcBoundsResult CalcBounds(TextFlowPath[] flowPath, double currentLineHeight,
+        double offsetX, double lineY, out double nextOffsetX)
+    {
+        // Measure with wide digits so e.g. 11:11 doesn't pull an extra character
+        // onto the first line. Keep the native language's wrapping for the prose.
+        const string sample = "88:88";
+        var lines = textUtil.Lineize(Font, DisplayText.Replace(clock, sample), linebreak, flowPath, offsetX, lineY);
+        var timedLine = Array.Find(lines, line => line.Text.Contains(sample));
+        if (timedLine == null)
+            return base.CalcBounds(flowPath, currentLineHeight, offsetX, lineY, out nextOffsetX);
+
+        timedLine.Text = timedLine.Text.Replace(sample, clock);
+        Lines = lines;
+        BoundsPerLine = Array.ConvertAll(lines, line => line.Bounds);
+        nextOffsetX = lines[^1].NextOffsetX + lines[^1].Bounds.Width;
+        return lines.Length > 1 ? EnumCalcBoundsResult.Multiline : EnumCalcBoundsResult.Continue;
     }
 }
 

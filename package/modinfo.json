@@ -5,12 +5,12 @@
   "authors": [
     "HansJack"
   ],
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Handbook chapters and monitored hands-on tutorials for the Seraph modpack.",
   "side": "Universal",
   "requiredOnClient": true,
   "requiredOnServer": true,
   "dependencies": {
-    "seraphguide": "1.0.5"
+    "seraphguide": "1.0.6"
   }
 }

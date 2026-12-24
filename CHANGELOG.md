@@ -4,6 +4,16 @@
 
 This file records confirmed release information for both mods. Versions are defined by their respective `modinfo.json` files.
 
+## 1.0.6 — 2026-12-24
+
+**中文**
+- 右上角红色保护提示按可用宽度自动换行，倒计时后有空间时继续显示说明。数字变化时，文字保持原来的断行位置。
+- 移除原版教程在红字末尾追加的换行，修正最后一行的间距和面板底部留白。
+
+**English**
+- The red protection notice now wraps to fit the HUD. Text continues after the countdown when space allows, and line breaks stay stable as the digits change.
+- Removed the trailing tutorial separator that shifted the last line and added extra space at the bottom of the HUD.
+
 ## 1.0.5 — 2026-12-24
 
 **中文**

@@ -30,17 +30,23 @@ internal static class WindowCheck
         strings["tutorialstep-numbered"] = "{0}. {1}";
         strings["community"] = "Tap <hk>vsscs-tribe-roster</hk>";
         strings["drink"] = "Hold <hk>shift</hk> + <hk>secondarymouse</hk>";
-        Lang.AvailableLanguages["en"] = Mock<ITranslationService>((method, a) =>
-        {
-            string key = (a.FirstOrDefault() as string ?? "").Replace("seraphguide:", "");
-            return method switch
+        ITranslationService Translation(Dictionary<string, string> entries, EnumLinebreakBehavior wrapping) =>
+            Mock<ITranslationService>((method, a) =>
             {
-                "HasTranslation" => true,
-                "Get" or "GetIfExists" => string.Format(strings.GetValueOrDefault(key, key), a.LastOrDefault() as object[] ?? []),
-                "get_LineBreakBehavior" => EnumLinebreakBehavior.AfterWord,
-                _ => throw new NotSupportedException(method)
-            };
-        });
+                string key = (a.FirstOrDefault() as string ?? "").Replace("seraphguide:", "");
+                return method switch
+                {
+                    "HasTranslation" => true,
+                    "Get" or "GetIfExists" => string.Format(entries.GetValueOrDefault(key, key), a.LastOrDefault() as object[] ?? []),
+                    "get_LineBreakBehavior" => wrapping,
+                    _ => throw new NotSupportedException(method)
+                };
+            });
+        Lang.AvailableLanguages["en"] = Translation(strings, EnumLinebreakBehavior.AfterWord);
+        var chinese = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, string>>(
+            File.ReadAllText("assets/seraphguide/lang/zh-cn.json"))!;
+        chinese["tutorialstep-numbered"] = "{0}. {1}";
+        Lang.AvailableLanguages["zh-cn"] = Translation(chinese, EnumLinebreakBehavior.AfterCharacter);
         Lang.ChangeLanguage("en");
         ICoreClientAPI api = null!;
         var logger = Mock<ILogger>((method, a) => { if (method == "Error") throw new Exception(string.Join(" ", a), (a.LastOrDefault() as object[])?.FirstOrDefault() as Exception); return null; });
@@ -322,12 +328,63 @@ internal static class WindowCheck
         check(Notice() == null, "no protection notice before server confirmation");
         entity.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 1800);
         guide.UpdateProtection();
+        check(Notice()?.Seconds == 1800, "server confirmation adds the countdown to the open HUD");
+        var previousFont = GuiStyle.StandardFontName;
+        string CheckNotice(string clock)
+        {
+            var rich = hud.SingleComposer.GetRichtext("richtext");
+            var panel = rich.Bounds.ParentBounds;
+            var notice = Notice()!;
+            var last = notice.BoundsPerLine[^1];
+            var gap = panel.InnerHeight - (last.Y + last.Height);
+            var label = $"{Lang.CurrentLocale} at {RuntimeEnv.GUIScale} with {clock}";
+            var lines = notice.Lines.Select(l => l.Text).ToArray();
+            check(notice.Font.Color[0] > notice.Font.Color[1] && !notice.DisplayText.Contains('\n') &&
+                lines[0].Contains(clock) && lines[0].Split(clock)[1].Any(char.IsLetter),
+                "prose continues after the countdown " + label);
+            check(string.Concat(lines) == notice.DisplayText && lines.All(l => !string.IsNullOrWhiteSpace(l)) &&
+                notice.Lines.All(l => l.Bounds.X >= 0 && l.Bounds.X + notice.Font.GetTextExtents(l.Text).Width <= rich.Bounds.InnerWidth + 1),
+                "complete protection text fits the HUD " + label);
+            if (Lang.CurrentLocale == "en")
+                check(lines.SkipLast(1).All(l => l.EndsWith(' ')) && notice.DisplayText.Contains("storage") &&
+                    notice.DisplayText.Contains("attack"), "keep English words intact " + label);
+            else check(lines.Length == 2 && notice.DisplayText.Contains("储物容器") && notice.DisplayText.Contains("攻击"),
+                "compact Chinese notice " + label);
+            check(gap is >= 0 and <= 2 && notice.BoundsPerLine.Zip(notice.BoundsPerLine.Skip(1),
+                (a, b) => Math.Abs(b.Y - a.Y - a.Height) <= 1).All(ok => ok), "consistent line and bottom spacing " + label);
+            if (RuntimeEnv.GUIScale == 1.125f && clock == "30:00")
+            {
+                var y = (int)notice.BoundsPerLine[0].Y - 5;
+                using var surface = new Cairo.ImageSurface(Cairo.Format.Argb32, (int)panel.OuterWidth, (int)(panel.InnerHeight - y + panel.absPaddingY));
+                using var context = new Cairo.Context(surface);
+                context.SetSourceRGB(.23, .2, .16);
+                context.Paint();
+                context.Translate(panel.absPaddingX, -y);
+                notice.ComposeElements(context, surface);
+                surface.WriteToPng($"obj/protection-{Lang.CurrentLocale}.png");
+            }
+            return string.Join("\n", lines).Replace(clock, "{0}");
+        }
+        foreach (var locale in new[] { "zh-cn", "en" })
+        {
+            GuiStyle.StandardFontName = locale == "zh-cn" ? "Microsoft YaHei Light" : previousFont;
+            Lang.ChangeLanguage(locale);
+            foreach (var scale in new[] { .75f, 1, 1.125f, 1.5f, 2, 3 })
+            {
+                RuntimeEnv.GUIScale = scale;
+                entity.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 1800);
+                Activate("firststeps");
+                var initial = CheckNotice("30:00");
+                entity.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 671);
+                guide.UpdateProtection();
+                check(CheckNotice("11:11") == initial, "countdown refresh keeps line breaks stable");
+            }
+        }
+        Console.WriteLine("PASS  Chinese and English protection text, live countdown wrapping and HUD bottom spacing at six scales");
+        RuntimeEnv.GUIScale = 1;
+        entity.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 1800);
+        Activate("firststeps");
         var notice = Notice()!;
-        check(notice.DisplayText.Contains("30:00") && notice.Font.Color[0] > notice.Font.Color[1] &&
-            notice.DisplayText.Contains("Storage") && notice.DisplayText.Contains("Attacking") &&
-            !notice.DisplayText.Contains("  ") && !notice.DisplayText.Contains("　") &&
-            notice.Lines.Length == 4 && notice.BoundsPerLine.All(box => box.X >= 0 && box.X + box.Width <= 301),
-            "red protection notice uses explicit compact lines without overflow");
         entity.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 1799);
         guide.UpdateProtection();
         check(Notice() == notice && notice.DisplayText.Contains("29:59"), "countdown updates without rebuilding buttons");
