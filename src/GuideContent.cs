@@ -115,6 +115,25 @@ internal sealed class GuideContent(GuideClient client)
     }
 }
 
+internal sealed class ProtectionNotice : RichTextComponent
+{
+    private readonly GuideClient client;
+    internal int Seconds { get; private set; }
+
+    internal ProtectionNotice(GuideClient client, int seconds)
+        : base(client.Api, "", CairoFont.WhiteSmallText().WithFontSize(13).WithColor([1, .32, .32, 1]))
+    {
+        this.client = client;
+        SetTime(seconds);
+    }
+
+    internal void SetTime(int seconds)
+    {
+        Seconds = seconds;
+        DisplayText = client.T("protection", $"{seconds / 60:00}:{seconds % 60:00}");
+    }
+}
+
 // These wrappers are presentation-only. State transitions and saves always use the original steps.
 internal sealed class PresentedStep(GuideClient client, TutorialStepBase step, bool hud) : TutorialStepBase
 {
@@ -155,6 +174,11 @@ internal sealed class PresentedStep(GuideClient client, TutorialStepBase step, b
             var target = GuideBook.ForStep(id);
             content.Button("details", () => client.Open(target));
             content.Button("menu", () => client.Open("seraph-quickstart"));
+            if (hud && client.ProtectionSeconds is > 0 and var seconds)
+            {
+                content.Line();
+                content.Parts.Add(new ProtectionNotice(client, seconds));
+            }
         }
         return content.Parts.ToArray();
     }

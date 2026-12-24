@@ -23,6 +23,7 @@ internal sealed class GuideClient : IDisposable
     private readonly TutorialProtection tutorialProtection;
     internal TutorialCatalog Courses { get; private set; }
     private bool firstRun;
+    private bool protectionConfirmed;
     private long nextHeartbeat;
     private string filename;
     private GuidePreference preference;
@@ -38,7 +39,8 @@ internal sealed class GuideClient : IDisposable
     internal bool Finished => Tutorial.Complete;
     internal string Progress => T("course") + "　" + ((PackFirstSteps)Tutorial).ProgressText;
     internal string Domain => HasMod("seraphguidepackage") ? "seraphguidepackage" : "seraphguide";
-    internal string T(string key) => Lang.GetIfExists(Domain + ":" + key) ?? Lang.Get("seraphguide:" + key);
+    internal string T(string key, params object[] args) =>
+        Lang.GetIfExists(Domain + ":" + key, args) ?? Lang.Get("seraphguide:" + key, args);
     internal bool HasMod(string id) => Api.ModLoader?.GetMod(id) != null;
 
     internal GuideClient(ICoreClientAPI api, ModSystemTutorial system)
@@ -57,6 +59,7 @@ internal sealed class GuideClient : IDisposable
         api.Event.ChatMessage += ChatMessage;
         api.Event.KeyDown += OnKey;
         api.Event.MouseDown += OnMouse;
+        api.Event.OnTestBlockAccess += TestAccess;
         listener = api.Event.RegisterGameTickListener(Tick, 500);
     }
 
@@ -188,6 +191,7 @@ internal sealed class GuideClient : IDisposable
             if (Active && !Finished) CheckControls();
             if (Active && Finished) StopActive(system);
             if (!Active) EndProtection();
+            UpdateProtection();
             if (firstRun && Api.ElapsedMilliseconds >= nextHeartbeat) SendSignal(true);
             if (preference.Resume != Active)
             {
@@ -223,6 +227,32 @@ internal sealed class GuideClient : IDisposable
         }
         preference.Resume = Active && !Finished;
         Save();
+    }
+
+    internal int ProtectionSeconds => Api.World.Player?.Entity?.WatchedAttributes.GetInt(BeginnerProtection.SecondsKey) ?? 0;
+
+    // Mirror the server denial before the client opens a container dialog.
+    private EnumWorldAccessResponse TestAccess(IPlayer player, BlockSelection selection, EnumBlockAccessFlags flags,
+        ref string claimant, EnumWorldAccessResponse response) =>
+        player == Api.World.Player && ProtectionSeconds > 0
+            ? BeginnerProtection.CheckStorage(Api.World, selection, flags, response) : response;
+
+    internal void UpdateProtection()
+    {
+        if (!Active) return;
+        int seconds = ProtectionSeconds;
+        if (seconds > 0) protectionConfirmed = true;
+        else if (protectionConfirmed) firstRun = false;
+
+        var hud = Hud;
+        if (hud?.IsOpened() != true || hud.SingleComposer?.GetRichtext("richtext") is not { } rich) return;
+        var notice = rich.Components.OfType<ProtectionNotice>().FirstOrDefault();
+        if ((seconds > 0) != (notice != null)) hud.loadHud(Tutorial.PageCode);
+        else if (notice != null && notice.Seconds != seconds)
+        {
+            notice.SetTime(seconds);
+            rich.RecomposeText();
+        }
     }
 
     private void SendSignal(bool active, bool begin = false)
@@ -284,9 +314,17 @@ internal sealed class GuideClient : IDisposable
     {
         if (!IsActive(code)) return;
         var tutorial = system.Tutorials[code];
-        if (tutorial.Complete || !ReferenceEquals(tutorial.GetTutorialSteps(true).FirstOrDefault(), expected)) return;
+        // GetTutorialSteps returns fresh display wrappers. Buttons capture the underlying step.
+        var current = tutorial switch
+        {
+            PackFirstSteps first => first.Current,
+            FieldTutorial field => field.Current,
+            _ => null
+        };
+        if (current == null || !ReferenceEquals(current, expected)) return;
         tutorial.Skip(1);
-        if (!tutorial.Complete) Hud?.loadHud(tutorial.PageCode);
+        if (tutorial.Complete) StopActive(system);
+        else Hud?.loadHud(tutorial.PageCode);
         Refresh();
     }
 
@@ -349,6 +387,7 @@ internal sealed class GuideClient : IDisposable
         Api.Event.ChatMessage -= ChatMessage;
         Api.Event.KeyDown -= OnKey;
         Api.Event.MouseDown -= OnMouse;
+        Api.Event.OnTestBlockAccess -= TestAccess;
         Api.Event.UnregisterGameTickListener(listener);
         handbook.OnInitCustomPages -= book.AddPages;
         tutorialProtection.Dispose();

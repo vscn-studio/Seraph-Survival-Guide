@@ -23,6 +23,10 @@ internal static class WindowCheck
         int width = 1280, height = 720, mx = 0, my = 0;
         RuntimeEnv.GUIScale = 1;
         var strings = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, string>>(File.ReadAllText("assets/seraphguide/lang/en.json"))!;
+        var packageStrings = Newtonsoft.Json.JsonConvert.DeserializeObject<Dictionary<string, string>>(
+            File.ReadAllText("package/assets/seraphguidepackage/lang/en.json"))!;
+        strings["lessons"] = packageStrings["lessons"];
+        strings["seraphguidepackage:goal-key"] = packageStrings["goal-key"];
         strings["tutorialstep-numbered"] = "{0}. {1}";
         strings["community"] = "Tap <hk>vsscs-tribe-roster</hk>";
         strings["drink"] = "Hold <hk>shift</hk> + <hk>secondarymouse</hk>";
@@ -148,12 +152,14 @@ internal static class WindowCheck
                 or "get_CurrentModelviewMatrix" or "get_CurrentProjectionMatrix" => gl(method, a),
             _ => null
         });
+        var dialogs = new List<GuiDialog>();
         var gui = Mock<IGuiAPI>((method, a) =>
         {
             switch (method)
             {
                 case "get_OpenedGuis":
-                case "get_LoadedGuis": return new List<GuiDialog>();
+                case "get_LoadedGuis": return dialogs;
+                case "get_Text": return new TextDrawUtil();
                 case "RequestFocus": ((GuiDialog)a[0]!).Focus(); return null;
                 case "CreateCompo":
                     var root = (ElementBounds)a[1]!;
@@ -187,7 +193,11 @@ internal static class WindowCheck
         });
         var handbook = new ModSystemSurvivalHandbook();
         var cache = new Dictionary<string,object>();
-        var loader = Mock<IModLoader>((m, _) => m == "GetModSystem" ? handbook : null);
+        var tutorials = new ModSystemTutorial();
+        ModSystem requestedSystem = handbook;
+        var loader = Mock<IModLoader>((m, _) => m == "GetModSystem" ? requestedSystem : null);
+        var opened = new List<string>();
+        var protocols = new Dictionary<string, Action<LinkTextComponent>> { ["handbook"] = link => opened.Add(link.Href) };
         var events = Mock<IClientEventAPI>((m, a) =>
         {
             if (m == "EnqueueMainThreadTask") ((Action)a[0]!)();
@@ -196,6 +206,7 @@ internal static class WindowCheck
         api = Mock<ICoreClientAPI>((method, a) => method switch
         {
             "get_Gui" => gui,
+            "get_LinkProtocols" => protocols,
             "get_World" => world,
             "get_TesselatorManager" => manager,
             "get_Render" => render,
@@ -277,5 +288,76 @@ internal static class WindowCheck
             check(radius>2,"do not normalize a six-block model to a single block");
             Console.WriteLine("PASS  Unmodified source geometry, multi-block bounds and independent, attributed stacks");
         }
+
+        using var guide = new GuideClient(api, tutorials);
+        requestedSystem = tutorials;
+        using var hud = new HudTutorial(api);
+        dialogs.Add(hud);
+        AccessTools.Field(typeof(ModSystemTutorial), "capi").SetValue(tutorials, api);
+        AccessTools.Field(typeof(ModSystemTutorial), "hud").SetValue(tutorials, hud);
+        void Activate(string code)
+        {
+            AccessTools.Property(typeof(ModSystemTutorial), "CurrentTutorial").SetValue(tutorials, code);
+            AccessTools.Field(typeof(ModSystemTutorial), "currentTutorialInst").SetValue(tutorials, tutorials.Tutorials[code]);
+            hud.TryOpen();
+            hud.loadHud(tutorials.Tutorials[code].PageCode);
+        }
+        void Click(string label)
+        {
+            var rich = hud.SingleComposer.GetRichtext("richtext");
+            var link = rich.Components.OfType<LinkTextComponent>().Single(l => l.DisplayText == label);
+            var box = link.BoundsPerLine[0];
+            mx = (int)(rich.Bounds.renderX + box.X + box.Width / 2);
+            my = (int)(rich.Bounds.renderY + box.Y + box.Height / 2);
+            const int alt = 4;
+            var down = new MouseEvent(mx, my, EnumMouseButton.Left, alt);
+            var up = new MouseEvent(mx, my, EnumMouseButton.Left, alt);
+            hud.OnMouseDown(down);
+            hud.OnMouseUp(up);
+            check(down.Handled && up.Handled, "HUD handled Alt-click on " + label);
+        }
+        var first = (PackFirstSteps)tutorials.Tutorials["firststeps"];
+        Activate("firststeps");
+        ProtectionNotice? Notice() => hud.SingleComposer.GetRichtext("richtext").Components.OfType<ProtectionNotice>().SingleOrDefault();
+        check(Notice() == null, "no protection notice before server confirmation");
+        entity.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 1800);
+        guide.UpdateProtection();
+        var notice = Notice()!;
+        check(notice.DisplayText.Contains("30:00") && notice.Font.Color[0] > notice.Font.Color[1] &&
+            notice.DisplayText.Contains("storage") && notice.DisplayText.Contains("attack"), "red protection and restriction notice");
+        entity.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 1799);
+        guide.UpdateProtection();
+        check(Notice() == notice && notice.DisplayText.Contains("29:59"), "countdown updates without rebuilding buttons");
+        Click("Details");
+        Click("Guide");
+        check(opened.SequenceEqual(["handbook://seraph-controls", "handbook://seraph-quickstart"]), "HUD navigation");
+        var previous = first.Current;
+        Click("Skip");
+        check(first.Current.index == 1, "Alt-click Skip advances first steps");
+        check(Notice()!.DisplayText.Contains("29:59"), "changing steps keeps server countdown");
+        entity.WatchedAttributes.RemoveAttribute(BeginnerProtection.SecondsKey);
+        guide.UpdateProtection();
+        check(Notice() == null && guide.Active && hud.IsOpened() && first.Current.index == 1,
+            "expiry leaves tutorial open on the same step");
+        guide.Advance(previous);
+        check(first.Current.index == 1, "stale HUD click cannot skip another step");
+        first.Skip(19); // Move from the cursor step to the confirmation in the 22-step core tutorial.
+        hud.loadHud(((ITutorial)first).PageCode);
+        Click("Got it");
+        check(first.Current.text == "seraphguide:finish", "confirmation advances to the last step");
+        var goals = new[] { new Goal("key", PracticeStep.Roster), new Goal("key", "shift") };
+        var course = new Course("hud", "tools", "test", [], goals);
+        var field = new FieldTutorial(api, guide, course, "HUD", goals.Select((g, i) =>
+            (TutorialStepBase)new GoalStep(api, g, i, "seraphguidepackage")).ToArray());
+        tutorials.Tutorials[course.Code] = field;
+        Activate(course.Code);
+        Click("Details");
+        Click("All tutorials");
+        check(opened.TakeLast(2).SequenceEqual(["handbook://seraph-tools", "handbook://tab-tutorial"]), "course navigation");
+        Click("Skip");
+        check(field.Current.index == 1, "Alt-click Skip advances a handbook course");
+        Click("Skip");
+        check(field.Complete && !hud.IsOpened(), "skipping the final step closes the HUD");
+        Console.WriteLine("PASS  Native tutorial HUD Alt-click navigation, progression and stale clicks");
     }
 }

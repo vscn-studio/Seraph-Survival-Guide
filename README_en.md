@@ -1,6 +1,6 @@
 # Seraph Survival Guide
 
-A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by HansJack. The project consists of a framework mod and a content mod. Both are universal client-and-server mods at version `1.0.3`.
+A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by HansJack. The project consists of a framework mod and a content mod. Both are universal client-and-server mods at version `1.0.4`.
 
 ## Installation
 
@@ -8,12 +8,12 @@ See the bilingual [changelog](CHANGELOG.md) for release history.
 
 | Archive | Mod ID | Purpose |
 | --- | --- | --- |
-| `seraphguide-1.0.3.zip` | `seraphguide` | Tutorial integration, server-side beginner protection, and handbook tutorial entry points. |
-| `seraphguidepackage-1.0.3.zip` | `seraphguidepackage` | Modpack chapters and monitored hands-on tutorials. Requires `seraphguide` 1.0.3. |
+| `seraphguide-1.0.4.zip` | `seraphguide` | Tutorial integration, server-side beginner protection, and handbook tutorial entry points. |
+| `seraphguidepackage-1.0.4.zip` | `seraphguidepackage` | Modpack chapters and monitored hands-on tutorials. Requires `seraphguide` 1.0.4. |
 
 The framework can be installed by itself and uses the vanilla first-steps tutorial. Install both archives on the client and server to use this project's modpack lessons. Replace older archives and restart the game or server after updating. When migrating from the legacy `vsssgmod` archive, remove it to prevent duplicate loading.
 
-The project targets Vintage Story `1.22.7`. The framework declares dependencies on game and survival version `1.22.7`. The content package depends on `seraphguide` `1.0.3`.
+The project targets Vintage Story `1.22.7`. The framework declares dependencies on game and survival version `1.22.7`. The content package depends on `seraphguide` `1.0.4`.
 
 ## Compatibility
 
@@ -65,7 +65,11 @@ After first startup, edit `ModConfig/seraphguide.json` in the server data direct
 }
 ```
 
-Protection applies only during each player's first beginner tutorial in a world, once per player. Creatures ignore protected players, their character model and nameplate are hidden from other clients, and ordinary damage is blocked while healing remains enabled. Completing or stopping the tutorial, restarting it, dying, or disconnecting ends protection. The client confirms the active tutorial every five seconds, and the server also recovers protection after twenty seconds without confirmation. Starting the tutorial while protection is disabled still consumes the one-time eligibility.
+Each player gets up to **30 minutes** of protection on their first beginner tutorial in a world. The tutorial HUD shows the countdown and restrictions in red. Hiding and showing the HUD, advancing steps, or sending another start request cannot reset the timer. When time runs out, protection and restrictions end together. The tutorial continues from the current step.
+
+Creatures ignore protected players. Other players cannot see their character model or nameplate. Ordinary damage is blocked and healing still works. Protected players cannot attack creatures or other players, or use or break storage containers such as chests, crates, and barrels. Personal inventory, crafting surfaces, and firepits remain available.
+
+Completing, stopping, or restarting the tutorial, dying, or disconnecting ends protection early. Reconnecting cannot restore it. The client confirms the active tutorial every five seconds. The server ends protection after twenty seconds without confirmation. Starting the tutorial while protection is disabled still consumes the one-time eligibility.
 
 The server tracks eligibility by connection identity and first-use records. Tutorial step progress uses the vanilla client tutorial interface. Third-party mods that directly change health, implement custom creature perception, or draw their own markers may not be covered.
 

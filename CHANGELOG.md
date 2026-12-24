@@ -4,6 +4,20 @@
 
 This file records confirmed release information for both mods. Versions are defined by their respective `modinfo.json` files.
 
+## 1.0.4 — 2026-12-24
+
+**中文**
+- 每位玩家在每个世界只能获得一次新手保护，最长 30 分钟。服务端计时，刷新界面、重开教程或重新登录都无法重置倒计时。
+- 右上角教程提示用红色小字显示剩余时间和操作限制。到期后解除隐匿、免伤和操作限制，教程从当前步骤继续。
+- 保护期间禁止攻击生物和玩家，禁止使用或拆除箱子、板条箱、木桶等储物容器。
+- 修复按住 Alt 点击教程提示中的「跳过本步」和「知道了」无响应的问题。
+
+**English**
+- Each player gets up to 30 minutes of beginner protection once per world. Refreshing the HUD, restarting the tutorial, or reconnecting cannot reset the server timer.
+- The tutorial HUD shows the countdown and restrictions in small red text. When time runs out, concealment, damage immunity, and restrictions end. The tutorial continues from the current step.
+- Protected players cannot attack creatures or players, or use or break storage containers such as chests, crates, and barrels.
+- Fixed Alt-clicks on Skip and Got it in the tutorial HUD.
+
 ## 1.0.3 — 2026-12-24
 
 **中文**

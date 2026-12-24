@@ -6,6 +6,7 @@ using Vintagestory.API.Client;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
 using Vintagestory.API.Datastructures;
+using Vintagestory.API.MathTools;
 using Vintagestory.GameContent;
 
 static void Check(bool success, string message)
@@ -514,10 +515,10 @@ Check(localChatMessage?.Contains("手册。<br><a href=\"handbook://tab-tutorial
 var modInfo = JsonObject.FromJson(File.ReadAllText("modinfo.json"));
 var package = JsonObject.FromJson(File.ReadAllText("package/modinfo.json"));
 Check(modInfo["modid"].AsString() == "seraphguide" && package["modid"].AsString() == "seraphguidepackage"
-    && package["dependencies"]["seraphguide"].AsString() == "1.0.3", "mod IDs and dependency");
+    && package["dependencies"]["seraphguide"].AsString() == "1.0.4", "mod IDs and dependency");
 foreach (var info in new[] { modInfo, package })
     Check(info["side"].AsString() == "Universal" && info["requiredOnClient"].AsBool()
-        && info["requiredOnServer"].AsBool() && info["version"].AsString() == "1.0.3", "universal metadata");
+        && info["requiredOnServer"].AsBool() && info["version"].AsString() == "1.0.4", "universal metadata");
 foreach (var locale in new[] { "zh-cn", "en" })
 {
     var lang = JsonObject.FromJson(File.ReadAllText($"assets/seraphguide/lang/{locale}.json"));
@@ -527,12 +528,41 @@ Console.WriteLine("PASS  Both universal manifests, package dependency and core-o
 using (var hooks = new TutorialProtection(null)) { }
 Console.WriteLine("PASS  Tutorial HUD protection patches install and unload");
 long elapsed = 1000;
-var events = Stub.For<IServerEventAPI>((name, _) => name == "RegisterGameTickListener" ? 1L : null);
-var serverWorld = Stub.For<IServerWorldAccessor>((name, _) => name == "get_ElapsedMilliseconds" ? elapsed : null);
+Action<float> expire = null;
+PlayerDelegate disconnect = null;
+PlayerDelegate join = null;
+TestBlockAccessDelegate access = null;
+OnInteractDelegate interact = null;
+var events = Stub.For<IServerEventAPI>((name, values) =>
+{
+    if (name == "add_PlayerJoin") join += (PlayerDelegate)values[0];
+    if (name == "remove_PlayerJoin") join -= (PlayerDelegate)values[0];
+    if (name == "add_PlayerDisconnect") disconnect += (PlayerDelegate)values[0];
+    if (name == "remove_PlayerDisconnect") disconnect -= (PlayerDelegate)values[0];
+    if (name == "add_OnTestBlockAccess") access += (TestBlockAccessDelegate)values[0];
+    if (name == "remove_OnTestBlockAccess") access -= (TestBlockAccessDelegate)values[0];
+    if (name == "add_OnPlayerInteractEntity") interact += (OnInteractDelegate)values[0];
+    if (name == "remove_OnPlayerInteractEntity") interact -= (OnInteractDelegate)values[0];
+    if (name != "RegisterGameTickListener") return null;
+    expire = (Action<float>)values[0];
+    return 1L;
+});
+BlockEntity storage = new BlockEntityGenericTypedContainer();
+var serverBlocks = Stub.For<IBlockAccessor>((m, _) => m == "GetBlockEntity" ? storage : null);
+var serverWorld = Stub.For<IServerWorldAccessor>((name, _) => name switch
+{
+    "get_ElapsedMilliseconds" => elapsed, "get_BlockAccessor" => serverBlocks, _ => null
+});
 var config = new GuideConfig();
+int closedDialogs = 0;
+var network = Stub.For<IServerNetworkAPI>((name, values) =>
+{
+    if (name == "SendBlockEntityPacket" && (int)values[2] == (int)EnumBlockEntityPacketId.Close) closedDialogs++;
+    return null;
+});
 var server = Stub.For<ICoreServerAPI>((name, _) => name switch
 {
-    "get_Event" => events, "get_World" => serverWorld, "LoadModConfig" => config, _ => null
+    "get_Event" => events, "get_World" => serverWorld, "get_Network" => network, "LoadModConfig" => config, _ => null
 });
 var used = new HashSet<string>();
 IServerPlayer User(string uid, EntityPlayer entity)
@@ -567,7 +597,98 @@ using (var guard = new BeginnerProtection(server))
     elapsed += 21000;
     guard.Receive(second, renew);
     Check(BeginnerProtection.AllowDetection(two), "expired session");
+
+    var trainee = new EntityPlayer { Alive = true, World = serverWorld };
+    var third = User("third", trainee);
+    var selection = new BlockSelection { Position = new BlockPos(0, 0, 0, 0) };
+    var chest = new InventoryGeneric(1, "chest-test", null) { Pos = selection.Position };
+    var hotbarInventory = new Vintagestory.Common.InventoryPlayerHotbar("hotbar", "third", null);
+    var opened = new List<IInventory> { hotbarInventory, chest };
+    ((TestServerPlayer)third).InventoryManager = Stub.For<IPlayerInventoryManager>((m, a) => m switch
+    {
+        "get_OpenedInventories" => opened,
+        "CloseInventory" => opened.Remove((IInventory)a[0]),
+        _ => null
+    });
+    EnumWorldAccessResponse Access(IPlayer user, EnumBlockAccessFlags flags,
+        EnumWorldAccessResponse response = EnumWorldAccessResponse.Granted)
+    {
+        string claimant = null;
+        return access(user, selection, flags, ref claimant, response);
+    }
+    EnumHandling Attack(IPlayer user, EnumInteractMode mode = EnumInteractMode.Attack)
+    {
+        var handling = EnumHandling.PassThrough;
+        interact(one, user, null, null, (int)mode, ref handling);
+        return handling;
+    }
+    long started = elapsed;
+    guard.Receive(third, begin);
+    int Seconds() => trainee.WatchedAttributes.GetInt(BeginnerProtection.SecondsKey);
+    Check(Seconds() == 1800, "initial 30 minute protection");
+    Check(opened.SequenceEqual([hotbarInventory]) && closedDialogs == 1, "close existing chest on server and client");
+    Check(chest.Open(third) == null && !chest.CanPlayerAccess(third, trainee.Pos) && hotbarInventory.CanPlayerAccess(third, trainee.Pos),
+        "block existing chest access while retaining the hotbar");
+    foreach (var container in new BlockEntity[] { storage, new BlockEntityGenericContainer(), new BlockEntityLabeledChest(),
+        new BlockEntityBarrel(), new BlockEntityCrate() })
+    {
+        storage = container;
+        Check(Access(third, EnumBlockAccessFlags.Use) == EnumWorldAccessResponse.DeniedByMod &&
+            Access(third, EnumBlockAccessFlags.BuildOrBreak) == EnumWorldAccessResponse.DeniedByMod &&
+            Access(third, EnumBlockAccessFlags.Traverse) == EnumWorldAccessResponse.Granted &&
+            Access(first, EnumBlockAccessFlags.Use) == EnumWorldAccessResponse.Granted &&
+            Access(third, EnumBlockAccessFlags.Use, EnumWorldAccessResponse.LandClaimed) == EnumWorldAccessResponse.LandClaimed,
+            "protected storage access " + storage.GetType().Name);
+        // Uninitialized block entities would throw if a denied network packet reached the handler.
+        if (storage is not BlockEntityCrate)
+        {
+            storage.OnReceivedClientPacket(third, (int)EnumBlockEntityPacketId.Open, []);
+            storage.OnReceivedClientPacket(third, 1, []);
+        }
+    }
+    storage = firepit;
+    Check(Access(third, EnumBlockAccessFlags.Use) == EnumWorldAccessResponse.Granted &&
+        chest.CanPlayerAccess(third, trainee.Pos), "tutorial firepit remains usable");
+    storage = new BlockEntityCrate();
+    Check(Attack(third) == EnumHandling.PreventSubsequent && Attack(first) == EnumHandling.PassThrough &&
+        Attack(third, EnumInteractMode.Interact) == EnumHandling.PassThrough, "only protected attacks blocked");
+    Check(!one.ReceiveDamage(new DamageSource { SourceEntity = trainee }, 1) &&
+        !two.ReceiveDamage(new DamageSource { CauseEntity = trainee }, 1), "melee and projectile damage blocked");
+    for (int seconds = 5; seconds < 1800; seconds += 5)
+    {
+        elapsed = started + seconds * 1000;
+        guard.Receive(third, renew);
+        if (seconds == 900) guard.Receive(third, begin);
+        expire(1);
+        Check(Seconds() == 1800 - seconds, "heartbeat never extends the deadline");
+    }
+    elapsed = started + 1_799_999;
+    expire(1);
+    Check(Seconds() == 1 && !BeginnerProtection.AllowDetection(trainee), "last protected second");
+    elapsed++;
+    Check(BeginnerProtection.AllowDetection(trainee) && BeginnerProtection.AllowDamage(trainee, new DamageSource()) &&
+        Attack(third) == EnumHandling.PassThrough && Access(third, EnumBlockAccessFlags.Use) == EnumWorldAccessResponse.Granted &&
+        chest.CanPlayerAccess(third, trainee.Pos), "protection and restrictions end at the deadline before the next tick");
+    expire(1);
+    guard.Receive(third, renew);
+    guard.Receive(third, begin);
+    Check(Seconds() == 0 && !trainee.WatchedAttributes.GetBool(BeginnerProtection.HiddenKey) &&
+        BeginnerProtection.AllowDetection(trainee), "expiry clears markers and cannot be refreshed");
+
+    var reconnecting = User("returning", one);
+    guard.Receive(reconnecting, begin);
+    disconnect(reconnecting);
+    Check(BeginnerProtection.AllowDetection(one) && one.WatchedAttributes.GetInt(BeginnerProtection.SecondsKey) == 0,
+        "disconnect ends protection");
+    var returning = User("returning", two);
+    two.WatchedAttributes.SetBool(BeginnerProtection.HiddenKey, true);
+    two.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 1234);
+    join(returning);
+    guard.Receive(returning, begin);
+    Check(BeginnerProtection.AllowDetection(two) && !two.WatchedAttributes.GetBool(BeginnerProtection.HiddenKey) &&
+        two.WatchedAttributes.GetInt(BeginnerProtection.SecondsKey) == 0, "rejoining clears stale state and cannot reset the timer");
 }
+Check(access == null && interact == null && disconnect == null && join == null, "server restrictions unsubscribed");
 using (var guard = new BeginnerProtection(server))
 {
     guard.Receive(User("abc", two), begin);
@@ -579,7 +700,7 @@ using (var guard = new BeginnerProtection(server))
     guard.Receive(User("xyz", two), begin);
     Check(BeginnerProtection.AllowDetection(two), "disabled protection");
 }
-Console.WriteLine("PASS  Protection, visibility, config, expiry, identity and replay checks");
+Console.WriteLine("PASS  30-minute cap, heartbeat, reconnect, visibility, combat, storage and config");
 
 if (args.Contains("--gl")) RenderCheck.Run(gameDir, Check);
 
@@ -598,6 +719,7 @@ sealed class TestServerPlayer : Vintagestory.Server.ServerPlayer, IServerPlayer
     internal void Init(string id, EntityPlayer player, HashSet<string> markers) => (uid, model, used) = (id, player, markers);
     public override string PlayerUID => uid;
     public new EntityPlayer Entity => model;
+    public new IPlayerInventoryManager InventoryManager { get; set; }
     public new byte[] GetModdata(string key) => used.Contains(uid) ? [1] : null;
     public new void SetModdata(string key, byte[] data) => used.Add(uid);
 }
