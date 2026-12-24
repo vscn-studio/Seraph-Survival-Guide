@@ -4,6 +4,16 @@
 
 This file records confirmed release information for both mods. Versions are defined by their respective `modinfo.json` files.
 
+## 1.0.5 — 2026-12-24
+
+**中文**
+- 修复右上角红色保护提示中数字和英文被中文逐字符换行的问题。
+- 将保护提示改为紧凑的固定换行，移除多余的全角空格和垂直间距。
+
+**English**
+- Fixed digits and English words in the red protection notice breaking character by character under Chinese line wrapping.
+- Made the protection notice use compact explicit lines and removed extra full-width spaces and vertical spacing.
+
 ## 1.0.4 — 2026-12-24
 
 **中文**

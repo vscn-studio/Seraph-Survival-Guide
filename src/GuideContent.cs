@@ -124,6 +124,10 @@ internal sealed class ProtectionNotice : RichTextComponent
         : base(client.Api, "", CairoFont.WhiteSmallText().WithFontSize(13).WithColor([1, .32, .32, 1]))
     {
         this.client = client;
+        // The Chinese language service allows breaks after every character. This
+        // notice contains a countdown and English words, so it uses only the
+        // explicit line breaks from the localized text.
+        linebreak = EnumLinebreakBehavior.None;
         SetTime(seconds);
     }
 
@@ -176,7 +180,7 @@ internal sealed class PresentedStep(GuideClient client, TutorialStepBase step, b
             content.Button("menu", () => client.Open("seraph-quickstart"));
             if (hud && client.ProtectionSeconds is > 0 and var seconds)
             {
-                content.Line();
+                content.Parts.Add(new ClearFloatTextComponent(client.Api));
                 content.Parts.Add(new ProtectionNotice(client, seconds));
             }
         }

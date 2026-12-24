@@ -324,7 +324,10 @@ internal static class WindowCheck
         guide.UpdateProtection();
         var notice = Notice()!;
         check(notice.DisplayText.Contains("30:00") && notice.Font.Color[0] > notice.Font.Color[1] &&
-            notice.DisplayText.Contains("storage") && notice.DisplayText.Contains("attack"), "red protection and restriction notice");
+            notice.DisplayText.Contains("Storage") && notice.DisplayText.Contains("Attacking") &&
+            !notice.DisplayText.Contains("  ") && !notice.DisplayText.Contains("　") &&
+            notice.Lines.Length == 4 && notice.BoundsPerLine.All(box => box.X >= 0 && box.X + box.Width <= 301),
+            "red protection notice uses explicit compact lines without overflow");
         entity.WatchedAttributes.SetInt(BeginnerProtection.SecondsKey, 1799);
         guide.UpdateProtection();
         check(Notice() == notice && notice.DisplayText.Contains("29:59"), "countdown updates without rebuilding buttons");

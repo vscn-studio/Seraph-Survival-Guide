@@ -1,5 +1,5 @@
 {
-  "protection": "Tutorial protection · {0} left\nWhile hidden and immune, you cannot use or break storage containers or attack creatures or players.",
+  "protection": "Tutorial protection · {0} left\nStorage containers are blocked while\nhidden and immune. Attacking creatures\nor players is disabled.",
   "move": "Move　{0} {1} {2} {3}<br>Jump　{4}　Sneak　{5}<br>Sprint　Hold {6} then press {0}.",
   "cursor": "Use {0} to free the cursor. Click Details for instructions or Skip to advance.",
   "inventory": "Open your inventory with {0} and the character screen with {1}. Tools are assembled in your hands. Make baskets on the ground.",

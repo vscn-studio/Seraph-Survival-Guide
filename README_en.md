@@ -1,6 +1,6 @@
 # Seraph Survival Guide
 
-A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by HansJack. The project consists of a framework mod and a content mod. Both are universal client-and-server mods at version `1.0.4`.
+A beginner guide and monitored hands-on tutorial mod for Vintage Story 1.22.7 by HansJack. The project consists of a framework mod and a content mod. Both are universal client-and-server mods at version `1.0.5`.
 
 ## Installation
 
@@ -8,12 +8,12 @@ See the bilingual [changelog](CHANGELOG.md) for release history.
 
 | Archive | Mod ID | Purpose |
 | --- | --- | --- |
-| `seraphguide-1.0.4.zip` | `seraphguide` | Tutorial integration, server-side beginner protection, and handbook tutorial entry points. |
-| `seraphguidepackage-1.0.4.zip` | `seraphguidepackage` | Modpack chapters and monitored hands-on tutorials. Requires `seraphguide` 1.0.4. |
+| `seraphguide-1.0.5.zip` | `seraphguide` | Tutorial integration, server-side beginner protection, and handbook tutorial entry points. |
+| `seraphguidepackage-1.0.5.zip` | `seraphguidepackage` | Modpack chapters and monitored hands-on tutorials. Requires `seraphguide` 1.0.5. |
 
 The framework can be installed by itself and uses the vanilla first-steps tutorial. Install both archives on the client and server to use this project's modpack lessons. Replace older archives and restart the game or server after updating. When migrating from the legacy `vsssgmod` archive, remove it to prevent duplicate loading.
 
-The project targets Vintage Story `1.22.7`. The framework declares dependencies on game and survival version `1.22.7`. The content package depends on `seraphguide` `1.0.4`.
+The project targets Vintage Story `1.22.7`. The framework declares dependencies on game and survival version `1.22.7`. The content package depends on `seraphguide` `1.0.5`.
 
 ## Compatibility
 

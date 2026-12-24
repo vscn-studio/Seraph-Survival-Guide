@@ -515,10 +515,10 @@ Check(localChatMessage?.Contains("手册。<br><a href=\"handbook://tab-tutorial
 var modInfo = JsonObject.FromJson(File.ReadAllText("modinfo.json"));
 var package = JsonObject.FromJson(File.ReadAllText("package/modinfo.json"));
 Check(modInfo["modid"].AsString() == "seraphguide" && package["modid"].AsString() == "seraphguidepackage"
-    && package["dependencies"]["seraphguide"].AsString() == "1.0.4", "mod IDs and dependency");
+    && package["dependencies"]["seraphguide"].AsString() == "1.0.5", "mod IDs and dependency");
 foreach (var info in new[] { modInfo, package })
     Check(info["side"].AsString() == "Universal" && info["requiredOnClient"].AsBool()
-        && info["requiredOnServer"].AsBool() && info["version"].AsString() == "1.0.4", "universal metadata");
+        && info["requiredOnServer"].AsBool() && info["version"].AsString() == "1.0.5", "universal metadata");
 foreach (var locale in new[] { "zh-cn", "en" })
 {
     var lang = JsonObject.FromJson(File.ReadAllText($"assets/seraphguide/lang/{locale}.json"));
