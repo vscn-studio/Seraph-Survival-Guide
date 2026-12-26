@@ -92,7 +92,7 @@ dotnet build -c Release
 - [English README](README_en.md)
 - [更新日志](CHANGELOG.md)
 - [教学内容维护指南](CONTENT-GUIDE.md)
-- [MIT 许可证](LICENSE)
+- [版权与使用限制](LICENSE)
 - [第三方版权与许可声明](THIRD-PARTY-NOTICES.md)
 
-本项目原创代码、文档和配置以 MIT License 发布，版权归 HansJack 所有。第三方依赖、游戏程序集和运行时读取的游戏或模组资源仍由各自权利人管理，详见[第三方声明](THIRD-PARTY-NOTICES.md)。
+本项目原创代码、文档和配置版权归 HansJack 所有，保留所有权利，禁止再次分发。第三方依赖、游戏程序集和运行时读取的游戏或模组资源仍由各自权利人管理，详见[第三方声明](THIRD-PARTY-NOTICES.md)。

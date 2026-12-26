@@ -96,7 +96,7 @@ Tests cover tutorial steps and progress, configuration and protection, language 
 - [简体中文说明](README.md)
 - [Changelog](CHANGELOG.md)
 - [Lesson content guide](CONTENT-GUIDE.md)
-- [MIT License](LICENSE)
+- [Copyright and usage restrictions](LICENSE)
 - [Third-party notices](THIRD-PARTY-NOTICES.md)
 
-Original code, documentation, and configuration in this project are released under the MIT License, copyright HansJack. Third-party dependencies, game assemblies, and game or mod resources accessed at runtime remain with their respective rights holders. See the [third-party notices](THIRD-PARTY-NOTICES.md).
+Copyright (c) 2026 HansJack. All rights reserved. The project's original code, documentation, and configuration may not be redistributed without prior written permission. Third-party dependencies, game assemblies, and game or mod resources accessed at runtime remain with their respective rights holders. See the [third-party notices](THIRD-PARTY-NOTICES.md).
